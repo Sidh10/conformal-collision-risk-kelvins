@@ -9,7 +9,35 @@ hover or keyboard focus. Chapter 5 is interactive (model and a 3-stop coverage
 target, 80/90/95%); chapter 6 has an alert-budget slider. Screenshots:
 `docs/screenshots/m2` (desktop 1920x1080 and phone 390x844).
 
-## Run
+## Presenting offline (double-click)
+
+Double-click **`start-showcase.bat`**. It builds the site once if `dist/` is
+missing, serves `dist/` on `http://localhost:4173` with a tiny dependency-free
+server (`scripts/serve.mjs`, no internet needed), and opens Chrome (or Edge)
+full screen in a fresh profile. Close the black window to stop the server. Needs
+Node.js on the laptop.
+
+For the smoothest run, let Chrome use the RTX GPU: Windows Settings > System >
+Display > Graphics > add Chrome > High performance.
+
+Fallback video: `docs/fallback.webm` (1920x1080, 30 fps, all 8 screens in
+presenter mode). Re-record after content changes with
+`node scripts/serve.mjs --port 4199` and then `node scripts/record-fallback.mjs`.
+
+## Deploying later (unlisted by default)
+
+The build is plain static files with relative paths (`base: './'`), so `dist/`
+works from any folder, on Vercel, or on GitHub Pages under a sub-path.
+
+- **Unlisted switch:** `index.html` carries `<meta name="robots" content="noindex, nofollow">`.
+  Delete that one line when the site should appear in search engines.
+- **Link previews:** title, description, Open Graph and Twitter tags are in
+  `index.html`, with a 1200x630 image at `public/og-image.png` (render it again
+  with `?og` at a 1200x630 viewport). Most chat apps need an absolute image URL:
+  replace `./og-image.png` with the full address once the site has one.
+- No remote, account or deploy has been set up.
+
+## Run (development)
 
 ```
 npm install

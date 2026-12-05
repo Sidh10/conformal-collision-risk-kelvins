@@ -561,3 +561,35 @@ kbd {
     transition: none;
   }
 }
+
+/* ---------- link-preview card (?og) ---------- */
+.og-mode .hud,
+.og-mode .chapters {
+  display: none;
+}
+.og-card {
+  position: fixed;
+  z-index: 3;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 560px;
+}
+.og-card h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.og-card p {
+  margin: 22px 0 0;
+  font-size: 24px;
+  color: var(--ink);
+}
+.og-card .og-kicker {
+  margin: 0 0 18px;
+  font-size: 20px;
+  color: var(--cool);
+}

@@ -62,11 +62,11 @@ export function Ch3OneNumber({ d, active }: { d: ShowcaseData; active: boolean }
       <p className="lede">
         For this test event the forecast is{' '}
         <Num source={evSrc}>{fmt.log(ev.risk_last)}</Num> on a log scale, about {oneIn(ev.risk_last)}, below the alert line at{' '}
-        <Num source={thr.source}>{fmt.log(thr.value, 0)}</Num>. Its 90% interval stretches well past that line, and the event did turn out high-risk.
+        <Num source={thr.source}>{fmt.log(thr.value, 0)}</Num>. A typical 90% interval centred on it stretches well past that line, and the event did turn out high-risk.
       </p>
 
       <figure className="instrument">
-        <svg ref={root} viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Point forecast and its 90% interval on a log10 risk axis">
+        <svg ref={root} viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Point forecast and a typical 90% interval width centred on it, on a log10 risk axis">
           {/* outcome region: at or above the alert line */}
           <g className="ev-outcome">
             <rect x={x(thr.value)} y={34} width={x(hi) - x(thr.value)} height={52} className="fill-warm-faint" />
@@ -78,7 +78,7 @@ export function Ch3OneNumber({ d, active }: { d: ShowcaseData; active: boolean }
           <rect className="ev-band fill-cool-band" x={x(bandLo)} y={52} width={x(bandHi) - x(bandLo)} height={16} />
           {bandHi > hi && <text className="ev-band-label t-dim" x={x(hi) - 2} y={80} textAnchor="end">axis ends at probability 1 →</text>}
           <text className="ev-band-label t-cool" x={x(bandLo) + 2} y={46}>
-            90% interval
+            typical 90% interval width
           </text>
           {/* alert line */}
           <line x1={x(thr.value)} x2={x(thr.value)} y1={20} y2={96} className="stroke-warm" />
@@ -99,8 +99,9 @@ export function Ch3OneNumber({ d, active }: { d: ShowcaseData; active: boolean }
           ))}
         </svg>
         <figcaption>
-          log₁₀ collision probability. Forecast: persistence (the last reported risk). Interval: weighted conformal, 90%, drawn at its median width of{' '}
-          <Num source={covSrc}>{fmt.dec(width.median_width, 1)}</Num> log units.
+          Typical 90% interval width (median across test events), centred on this forecast:{' '}
+          <Num source={covSrc}>{fmt.dec(width.median_width, 1)}</Num> log units, weighted conformal. This event's own interval was not saved. Forecast: persistence
+          (the last reported risk). Axis: log₁₀ collision probability.
         </figcaption>
       </figure>
     </>
