@@ -1,0 +1,8 @@
+{
+  "source": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+  "downloaded_utc": "2026-12-05T22:11:44Z",
+  "satellites_in_snapshot": 15798,
+  "sample_file": "tle_sample_5000.tle",
+  "sample_rule": "every (N/5000)-th entry in CelesTrak order, deterministic",
+  "median_epoch_yyddd": 26339.45389732
+}
