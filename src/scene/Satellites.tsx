@@ -17,11 +17,11 @@ const vert = /* glsl */ `
   varying float vLight;
   void main() {
     vec3 p = mix(position, positionNext, uMix);
-    // cylindrical Earth shadow: satellites behind the Earth relative to the Sun are dim
+    // cylindrical Earth umbra: satellites behind the Earth relative to the Sun are dim
     float along = dot(p, sunDir);
     float off = length(p - along * sunDir);
-    float shadow = (along < 0.0 && off < 1.0) ? 1.0 : 0.0;
-    vLight = mix(1.0, 0.22, shadow);
+    float umbra = (along < 0.0 && off < 1.0) ? 1.0 : 0.0;
+    vLight = mix(1.0, 0.22, umbra);
     // parked (failed) entries sit at the origin: make them vanish
     float alive = step(0.5, length(p));
     vec4 mv = modelViewMatrix * vec4(p, 1.0);

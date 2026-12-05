@@ -2,7 +2,8 @@ import { useSyncExternalStore } from 'react'
 
 /** Tiny global store (no extra dependency). Mutate only through `set`. */
 export type AppState = {
-  chapter: number // 0-based active chapter
+  chapter: number // 0-based active chapter (camera pose)
+  step: number // 0-based active section (presenter step)
   lowPower: boolean
   lowPowerReason: 'manual' | 'auto' | 'device' | null
   fps: number
@@ -15,6 +16,7 @@ const isTouchPhone =
 
 let state: AppState = {
   chapter: 0,
+  step: 0,
   lowPower: !!isTouchPhone,
   lowPowerReason: isTouchPhone ? 'device' : null,
   fps: 0,

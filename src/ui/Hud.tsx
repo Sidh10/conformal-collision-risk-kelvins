@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CHAPTERS } from '../lib/chapters'
+import { CHAPTERS, NUMBERED } from '../lib/chapters'
 import { TIME_SCALE, clock } from '../lib/clock'
 import { useStore } from '../lib/store'
 
@@ -44,10 +44,9 @@ export function Hud() {
 
       <nav className="hud-nav" aria-label="Chapters">
         <ol>
-          {CHAPTERS.map((c, i) => (
+          {CHAPTERS.slice(0, NUMBERED).map((c, i) => (
             <li key={c.id}>
               <button className={i === chapter ? 'is-active' : ''} onClick={() => goTo(i)} aria-current={i === chapter ? 'step' : undefined}>
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="label">{c.title}</span>
               </button>
             </li>

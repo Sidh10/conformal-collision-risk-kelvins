@@ -308,6 +308,54 @@ def decision_section():
     return {"summary": summary, "tradeoff_curves": tradeoff, "matched_budget_k150": matched}
 
 
+def definitions_section():
+    """Thresholds and challenge rules: read from the live repo's config and the E1 tables."""
+    import re
+
+    cfg_src = "config/default.yaml (E:/EDI-1/repo)"
+    cfg_text = (LIVE_REPO / "config" / "default.yaml").read_text(encoding="utf-8")
+
+    def cfg_val(key):
+        m = re.search(rf"^\s*{re.escape(key)}:\s*(-?[0-9.]+)", cfg_text, flags=re.M)
+        return float(m.group(1)) if m else None
+
+    cut_src = "reports/tables/e1_cutoff_rule_verification.csv"
+    cut = table("e1_cutoff_rule_verification") or []
+
+    def observed_number(rule_start):
+        for row in cut:
+            if row["rule"].startswith(rule_start):
+                m = re.search(r"=\s*(-?[0-9.]+)\s*d", row["observed"])
+                return float(m.group(1)) if m else None
+        return None
+
+    ks_src = "reports/tables/e1_two_sample_tests.csv"
+    ks = {row["quantity"]: row for row in (table("e1_two_sample_tests") or [])}
+    ttca = ks.get("time-to-TCA of latest CDM [d]", {})
+
+    fl_src = "reports/tables/e1_floor_sentinel_mass.csv"
+    fl = {row["split"]: row for row in (table("e1_floor_sentinel_mass") or [])}
+
+    return {
+        "high_risk_threshold_log10": scalar(cfg_val("high_risk_threshold"), cfg_src, "high_risk_threshold"),
+        "floor_sentinel_log10": scalar(cfg_val("floor_sentinel_value"), cfg_src, "floor_sentinel_value"),
+        "test_input_min_time_to_tca_days": scalar(
+            observed_number("test input CDMs satisfy time_to_tca"), cut_src, "rule 'test input CDMs satisfy time_to_tca >= 2.0 d', observed min",
+            note="The forecast must be made from CDMs at least 2 days before closest approach.",
+        ),
+        "test_final_cdm_max_time_to_tca_days": scalar(
+            observed_number("test events' final CDM lies within"), cut_src, "rule 'test events final CDM within 1.0 d', observed max"
+        ),
+        "latest_cdm_time_to_tca_median_days": {
+            "train": scalar(r(num(ttca.get("train median")), 4), ks_src, "quantity 'time-to-TCA of latest CDM [d]', train median"),
+            "test": scalar(r(num(ttca.get("test median")), 4), ks_src, "quantity 'time-to-TCA of latest CDM [d]', test median"),
+        },
+        "fraction_events_at_floor": {
+            s: scalar(r(num(fl.get(s, {}).get("fraction at floor")), 4), fl_src, f"split={s}, fraction at floor") for s in ("train", "test")
+        },
+    }
+
+
 def per_event_section():
     src = "reports/tables/e12_adaptivity.csv"
     rows = table("e12_adaptivity")
@@ -344,6 +392,7 @@ def main() -> int:
             "hash_reference": str(MANIFEST).replace("\\", "/"),
             "manuscript_builder_commit": builder_commit,
         },
+        "definitions": definitions_section(),
         "dataset": dataset_section(),
         "point_performance": point_performance_section(),
         "coverage": coverage_section(),

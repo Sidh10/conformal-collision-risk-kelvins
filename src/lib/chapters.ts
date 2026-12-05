@@ -56,4 +56,13 @@ export const CHAPTERS: Chapter[] = [
     placeholder: 'Placeholder. What each method costs in manoeuvres and missed events, and where the limits are.',
     pose: { position: [-3.6, 0.8, 7.4], target: [0, 0, 0], fov: 30, offset: -7 },
   },
+  {
+    id: 'closing',
+    title: 'What this project adds',
+    placeholder: '',
+    pose: { position: [-5.2, 2.2, 9.6], target: [0, 0, 0], fov: 28, offset: -6 },
+  },
 ]
+
+/** Numbered chapters shown in the nav and reachable with keys 1-6; the closing screen follows them. */
+export const NUMBERED = 6

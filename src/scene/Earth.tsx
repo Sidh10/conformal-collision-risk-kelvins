@@ -119,7 +119,7 @@ export function Earth({ lowPower }: { lowPower: boolean }) {
           nightMap: { value: night },
           waterMap: { value: water },
           sunDir: { value: sunDir },
-          nightGain: { value: 1.7 },
+          nightGain: { value: 1.3 },
         },
       }),
     [day, night, water],

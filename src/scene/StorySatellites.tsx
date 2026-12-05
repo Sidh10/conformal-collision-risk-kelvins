@@ -1,8 +1,10 @@
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import gsap from 'gsap'
+import { useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Line, LineBasicMaterial, Mesh, MeshBasicMaterial, Quaternion, Vector3 } from 'three'
 import { clock } from '../lib/clock'
 import { sunFrameToWorld } from '../lib/frame'
+import { store } from '../lib/store'
 
 /**
  * Two highlighted "story" satellites on converging orbits.
@@ -18,6 +20,22 @@ const TRAIL_N = 64
 
 const COOL = new Color(0.78, 0.9, 1.0).multiplyScalar(2.2)
 const WARM = new Color(1.0, 0.42, 0.2).multiplyScalar(3.2) // danger colour, only near closest approach
+
+/**
+ * Shared, mutable story state (read by the camera rig and the CDM counter
+ * without React re-renders). phase in [0, 1): 0.5 = scripted closest approach.
+ */
+export const storyState = {
+  phase: 0.1,
+  scripted: false,
+  a: new Vector3(),
+  b: new Vector3(),
+  mid: new Vector3(),
+  sep: 1,
+  danger: 0,
+}
+/** Phase window the CDM counter maps onto: first message -> closest approach. */
+export const APPROACH = { start: 0.38, end: 0.5 }
 
 type Orbit = { radius: number; normal: Vector3; phase: number }
 
@@ -59,20 +77,51 @@ export function StorySatellites() {
     [orbits],
   )
   const tmp = useRef(new Vector3())
-  const pos = useRef([new Vector3(), new Vector3()])
+  const pos = useRef([storyState.a, storyState.b])
 
-  useFrame(() => {
+  // Chapter 2 ("Close approach"): replay the approach slowly from the first message
+  useEffect(() => {
+    let last = store.get().chapter
+    let tween: gsap.core.Tween | null = null
+    const unsub = store.subscribe(() => {
+      const ch = store.get().chapter
+      if (ch === last) return
+      last = ch
+      tween?.kill()
+      if (ch === 1) {
+        storyState.scripted = true
+        tween = gsap.fromTo(
+          storyState,
+          { phase: APPROACH.start - 0.015 },
+          { phase: APPROACH.end + 0.004, duration: 12, ease: 'sine.inOut', onComplete: () => void (storyState.scripted = false) },
+        )
+      } else {
+        storyState.scripted = false
+      }
+    })
+    return () => {
+      unsub()
+      tween?.kill()
+    }
+  }, [])
+
+  useFrame(({ camera }) => {
+    if (!storyState.scripted) storyState.phase = (storyState.phase + clock.delta / PERIOD) % 1
     // angle measured from the crossing point; 0 at the scripted closest approach
-    const cycle = (clock.elapsed / PERIOD) % 1
-    const base = (cycle - 0.5) * Math.PI * 2
+    const base = (storyState.phase - 0.5) * Math.PI * 2
     orbits.forEach((o, i) => orbitPoint(o, base + o.phase * Math.PI * 2, pos.current[i]))
     const sep = pos.current[0].distanceTo(pos.current[1])
     // danger glow ramps in only inside a small separation
     const danger = 1 - Math.min(Math.max((sep - 0.02) / 0.22, 0), 1)
+    storyState.sep = sep
+    storyState.danger = danger
+    storyState.mid.addVectors(storyState.a, storyState.b).multiplyScalar(0.5)
 
     orbits.forEach((o, i) => {
       const { dot, trail } = parts[i]
       dot.position.copy(pos.current[i])
+      // keep the marker a similar size on screen whatever the camera distance
+      dot.scale.setScalar(Math.min(Math.max(camera.position.distanceTo(dot.position) / 2.6, 0.22), 1.4))
       const mat = dot.material as MeshBasicMaterial
       mat.color.copy(COOL).lerp(WARM, danger)
       const p = trail.geometry.getAttribute('position') as BufferAttribute

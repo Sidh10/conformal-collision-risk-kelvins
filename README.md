@@ -1,8 +1,13 @@
 # EDI-1 showcase
 
 A full-screen, offline web page that tells the EDI-1 story in six chapters
-around a 3D Earth. This is **milestone 1**: the scene, the orbits, the data
-export and the chapter skeleton. Chapter content is placeholder text.
+around a 3D Earth, then a limits screen and a closing screen.
+
+Milestone 2 (current): real content for every chapter. Every number on screen
+is rendered from `public/data/showcase-data.json` and shows its source file on
+hover or keyboard focus. Chapter 5 is interactive (model and a 3-stop coverage
+target, 80/90/95%); chapter 6 has an alert-budget slider. Screenshots:
+`docs/screenshots/m2` (desktop 1920x1080 and phone 390x844).
 
 ## Run
 
@@ -17,8 +22,8 @@ npm run preview    # serve dist/ on http://localhost:4173
 
 | Key | Action |
 | --- | --- |
-| Right, Page Down | next chapter (camera moves, page scrolls at a fixed pace) |
-| Left, Page Up | previous chapter |
+| Right, Page Down | next screen (camera moves, page scrolls at a fixed pace) |
+| Left, Page Up | previous screen |
 | 1 to 6 | jump to a chapter |
 | L | toggle low-power mode (bloom off, half the satellites, DPR 1) |
 
