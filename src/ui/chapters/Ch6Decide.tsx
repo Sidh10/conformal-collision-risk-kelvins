@@ -28,10 +28,16 @@ export function Ch6Decide({ d }: { d: ShowcaseData }) {
     const last = pts[pts.length - 1]
     return { l, d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.K).toFixed(1)},${y(p.missed_high_risk).toFixed(1)}`).join(''), last, ly: last ? y(last.missed_high_risk) : 0 }
   })
-  // end labels: keep at least 13 px apart so near-equal curves stay readable
-  ;[...paths].sort((a, b) => a.ly - b.ly).forEach((p, i, arr) => {
-    if (i > 0 && p.ly - arr[i - 1].ly < 22) p.ly = arr[i - 1].ly + 22
+  // end labels: at least GAP apart so near-equal curves stay readable, and never below the x axis
+  const GAP = 17
+  const sorted = [...paths].sort((a, b) => a.ly - b.ly)
+  sorted.forEach((p, i, arr) => {
+    if (i > 0 && p.ly - arr[i - 1].ly < GAP) p.ly = arr[i - 1].ly + GAP
   })
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const limit = i === sorted.length - 1 ? H - B - 6 : sorted[i + 1].ly - GAP
+    if (sorted[i].ly > limit) sorted[i].ly = limit
+  }
   const at = (l: string) => curves.find((c) => c.learner === l && c.K === K)
   const src = d.decision_cost.tradeoff_curves.source
   const mSrc = d.decision_cost.matched_budget_k150.source

@@ -93,7 +93,18 @@ function launch(url) {
   }
   // a separate profile so the window opens fresh, full screen, without extensions or restore prompts
   const profile = join(process.env['TEMP'] ?? root, 'edi1-showcase-profile')
-  spawn(browser, [`--user-data-dir=${profile}`, '--no-first-run', '--start-fullscreen', '--new-window', url], { detached: true, stdio: 'ignore' }).unref()
+  const flags = [
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-session-crashed-bubble',
+    '--disable-features=Translate',
+    // laptops with two GPUs: ask Windows for the discrete one (Chrome otherwise picks the integrated GPU)
+    '--force-high-performance-gpu',
+    '--start-fullscreen',
+    '--new-window',
+  ]
+  spawn(browser, [...flags, url], { detached: true, stdio: 'ignore' }).unref()
   console.log(`Opened ${browser.split(sep).pop()} full screen. Press F11 to leave full screen.`)
 }
 

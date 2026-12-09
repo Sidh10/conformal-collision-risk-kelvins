@@ -50,7 +50,7 @@ if (!ffmpeg || !existsSync(ffmpeg)) throw new Error('No ffmpeg found; pass --ffm
 // [action, seconds held on that screen]; actions run at the start of the hold
 const SCRIPT = [
   ['start', 5],
-  ['next', 13], // close approach: the scripted approach takes ~12 s
+  ['next', 14], // close approach: the scripted approach takes 12 s and ends at closest approach
   ['next', 8], // one number: point, then the interval opens
   ['next', 6.5],
   ['next', 4],
@@ -84,7 +84,7 @@ const VIRTUAL_CLOCK = `(() => {
 const browser = await chromium.launch({
   executablePath: chrome,
   headless: true,
-  args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
+  args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--force-high-performance-gpu'],
 })
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })
 await page.addInitScript(VIRTUAL_CLOCK)

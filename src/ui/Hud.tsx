@@ -75,7 +75,7 @@ export function Hud() {
 
       <div className="hud-br">
         <div className="hud-dim">
-          <kbd>→</kbd> next <kbd>←</kbd> back <kbd>1</kbd>–<kbd>6</kbd> chapter <kbd>L</kbd> low power
+          <kbd>→</kbd> next <kbd>←</kbd> back <kbd>1</kbd>–<kbd>6</kbd> chapter <kbd>B</kbd> blank <kbd>L</kbd> low power
         </div>
         <div>
           <span className="mono">{fps || '--'}</span> <span className="hud-dim">fps</span>

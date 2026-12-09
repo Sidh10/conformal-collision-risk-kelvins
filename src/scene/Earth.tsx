@@ -49,8 +49,9 @@ const earthFrag = /* glsl */ `
 
     // sun glint on water only
     vec3 H = normalize(sunDir + V);
-    float spec = pow(max(dot(N, H), 0.0), 180.0) * water * dayAmt;
-    dayCol += vec3(0.85, 0.92, 1.0) * spec * 0.16;
+    // tight and faint: a broad glint blooms into a smudge on screen
+    float spec = pow(max(dot(N, H), 0.0), 900.0) * water * dayAmt;
+    dayCol += vec3(0.85, 0.92, 1.0) * spec * 0.07;
 
     // city lights: pale sodium white, only on the night side
     float l = max(max(lights.r, lights.g), lights.b);

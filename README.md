@@ -11,14 +11,20 @@ target, 80/90/95%); chapter 6 has an alert-budget slider. Screenshots:
 
 ## Presenting offline (double-click)
 
-Double-click **`start-showcase.bat`**. It builds the site once if `dist/` is
-missing, serves `dist/` on `http://localhost:4173` with a tiny dependency-free
-server (`scripts/serve.mjs`, no internet needed), and opens Chrome (or Edge)
-full screen in a fresh profile. Close the black window to stop the server. Needs
-Node.js on the laptop.
+Double-click **`start-showcase.bat`**. It builds the site if `dist/` is
+missing or older than the sources (`scripts/needs-build.mjs`), serves `dist/`
+on `http://localhost:4173` with a tiny dependency-free server
+(`scripts/serve.mjs`, no internet needed), and opens Chrome (or Edge) full
+screen in a fresh profile. Close the black window to stop the server. Needs
+Node.js on the laptop; without it the launcher opens the fallback video.
 
-For the smoothest run, let Chrome use the RTX GPU: Windows Settings > System >
-Display > Graphics > add Chrome > High performance.
+The launcher starts Chrome with `--force-high-performance-gpu`, which on this
+laptop moves WebGL from the Intel UHD to the RTX 3050 (checked 2026-12-09 via
+the WebGL renderer string).
+
+Layout scales like a slide: 16 px root at 1920x1080 and the same proportions at
+1280x720, 1366x768 or a 125-150% scaled laptop display, so a projector at a
+lower resolution shows the same picture.
 
 Fallback video: `docs/fallback.webm` (1920x1080, 30 fps, all 8 screens in
 presenter mode). Re-record after content changes with
@@ -51,9 +57,14 @@ npm run preview    # serve dist/ on http://localhost:4173
 | Key | Action |
 | --- | --- |
 | Right, Page Down | next screen (camera moves, page scrolls at a fixed pace) |
+| Space / Shift+Space | next / previous screen |
 | Left, Page Up | previous screen |
+| Home, End | first / last screen |
 | 1 to 6 | jump to a chapter |
+| B or . | blank the screen (any key brings it back); most clickers send one of these |
 | L | toggle low-power mode (bloom off, half the satellites, DPR 1) |
+
+The mouse cursor hides after 2.5 s without movement.
 
 Low-power mode also switches on by itself after 3 seconds under 40 fps, and on
 touch phones. URL flags for diagnostics: `?noauto` (no automatic low power),

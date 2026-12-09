@@ -76,12 +76,12 @@ export function Ch3OneNumber({ d, active }: { d: ShowcaseData; active: boolean }
           </g>
           {/* interval band */}
           <rect className="ev-band fill-cool-band" x={x(bandLo)} y={52} width={x(bandHi) - x(bandLo)} height={16} />
-          {bandHi > hi && <text className="ev-band-label t-dim" x={x(hi) - 2} y={80} textAnchor="end">axis ends at probability 1 →</text>}
+          {bandHi > hi && <text className="ev-band-label t-dim" x={x(hi)} y={142 - 18} dy={-6} textAnchor="end">probability 1 →</text>}
           <text className="ev-band-label t-cool" x={x(bandLo) + 2} y={46}>
             typical 90% interval width
           </text>
           {/* alert line */}
-          <line x1={x(thr.value)} x2={x(thr.value)} y1={20} y2={96} className="stroke-warm" />
+          <line x1={x(thr.value)} x2={x(thr.value)} y1={34} y2={96} className="stroke-warm" />
           {/* point */}
           <circle className="ev-point" cx={x(ev.risk_last)} cy={60} r={5} />
           <text className="ev-point-label t-ink" x={x(ev.risk_last)} y={112} textAnchor="middle">

@@ -68,7 +68,7 @@ export function CameraRig() {
     if (f.w > 1e-3) {
       const dir = f.tmpA.copy(storyState.mid).normalize()
       const side = f.tmpB.crossVectors(dir, camera.up).normalize()
-      const wantPos = tmp.current.copy(storyState.mid).addScaledVector(dir, 0.3 * aspectPull).addScaledVector(side, -1.05 * aspectPull)
+      const wantPos = tmp.current.copy(storyState.mid).addScaledVector(dir, 0.24 * aspectPull).addScaledVector(side, -0.85 * aspectPull)
       const k = f.primed ? 1 - Math.exp(-clock.delta * 2.5) : 1
       f.pos.lerp(wantPos, k)
       f.target.lerp(dir.multiplyScalar(storyState.mid.length() * 0.93), k)

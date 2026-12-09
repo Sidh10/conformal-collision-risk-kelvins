@@ -3,9 +3,11 @@ import { useEffect } from 'react'
 import { store } from '../lib/store'
 
 /**
- * Presenter mode. Right / PageDown = next step, Left / PageUp = previous,
- * 1-6 jump to a chapter, L toggles low-power mode. The camera move follows the
- * chapter change (CameraRig); the page scrolls there at a fixed pace.
+ * Presenter mode. Right / PageDown / Space = next step, Left / PageUp /
+ * Shift+Space = previous, Home / End = first / last screen, 1-6 jump to a
+ * chapter, B or . blanks the screen (as most clickers send), L toggles
+ * low-power mode. The camera move follows the chapter change (CameraRig); the
+ * page scrolls there at a fixed pace. The mouse cursor hides after 2.5 s idle.
  */
 export function usePresenterKeys() {
   const lenis = useLenis()
@@ -45,16 +47,45 @@ export function usePresenterKeys() {
         if (!(e.key === 'PageDown' || e.key === 'PageUp')) return
       }
       const cur = store.get().step
+      const root = document.documentElement
+      if (root.classList.contains('is-blackout')) {
+        // any key brings the screen back without moving on
+        if (e.key !== 'Shift') {
+          e.preventDefault()
+          root.classList.remove('is-blackout')
+        }
+        return
+      }
       switch (e.key) {
         case 'ArrowRight':
         case 'PageDown':
           e.preventDefault()
           goToStep(cur + 1)
           return
+        case ' ':
+          // buttons keep Space for themselves
+          if (t && t.tagName === 'BUTTON') return
+          e.preventDefault()
+          goToStep(e.shiftKey ? cur - 1 : cur + 1)
+          return
         case 'ArrowLeft':
         case 'PageUp':
           e.preventDefault()
           goToStep(cur - 1)
+          return
+        case 'Home':
+          e.preventDefault()
+          goToStep(0)
+          return
+        case 'End':
+          e.preventDefault()
+          goToStep(sections().length - 1)
+          return
+        case 'b':
+        case 'B':
+        case '.':
+          e.preventDefault()
+          root.classList.add('is-blackout')
           return
         case 'l':
         case 'L': {
@@ -70,10 +101,23 @@ export function usePresenterKeys() {
       }
     }
     window.addEventListener('keydown', onKey)
+
+    // hide the cursor after 2.5 s without mouse movement (it sits on the projected screen otherwise)
+    let idleTimer = 0
+    const root = document.documentElement
+    const onMove = () => {
+      root.classList.remove('cursor-idle')
+      window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => root.classList.add('cursor-idle'), 2500)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    onMove()
     ;(window as unknown as { __goToChapter?: (i: number) => void }).__goToChapter = goToChapter
     return () => {
       window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointermove', onMove)
       window.clearTimeout(releaseTimer)
+      window.clearTimeout(idleTimer)
     }
   }, [lenis])
 }

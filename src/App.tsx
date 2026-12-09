@@ -24,6 +24,7 @@ function Page() {
       </div>
       <Hud />
       <Chapters />
+      <div className="blackout" aria-hidden="true" onClick={() => document.documentElement.classList.remove('is-blackout')} />
     </>
   )
 }
