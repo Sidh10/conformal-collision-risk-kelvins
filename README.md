@@ -57,6 +57,3 @@ Every reported number is produced by versioned code from immutable, checksummed 
 
 Code: MIT (see `LICENSE`). Dataset: CC-BY 4.0 (ESA), used under attribution, not redistributed.
 
-## Team
-
-Sidh — Computer Science (AI), Vishwakarma Institute of Technology, Pune. Supervised by [guide name]. Implementation assisted by AI tools under the operating rules in `CLAUDE.md`; all research decisions and gate approvals are human-owned.
