@@ -1,0 +1,22 @@
+scope,group,n_HR,n_cal,median CP half-width (pp),meets 5pp,meets 10pp,verdict
+MARGINAL (all high-risk test events),-,150,1315,5.13,False,True,estimable only at the looser bar
+MARGINAL (all high-risk test events),-,150,2631,5.13,False,True,estimable only at the looser bar
+MARGINAL (all high-risk test events),-,150,3946,5.13,False,True,estimable only at the looser bar
+PER MISSION (cal 20%),mission 1,32,2631,11.52,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 2,29,2631,12.58,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 15,20,2631,15.23,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 5,19,2631,15.92,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 19,9,2631,23.98,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 16,8,2631,26.17,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 3,7,2631,28.76,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 4,6,2631,22.96,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 6,6,2631,22.96,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 7,5,2631,26.09,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 9,3,2631,35.38,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 18,3,2631,35.38,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 14,1,2631,48.75,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 10,1,2631,48.75,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 22,1,2631,48.75,False,False,FLAGGED FOR MERGING (below the derived floor of 200)
+PER MISSION (cal 20%),mission 20,0,2631,,False,False,UNSCORABLE — no high-risk test events
+PER MISSION (cal 20%),mission 23,0,2631,,False,False,UNSCORABLE — no high-risk test events
+PER MISSION (cal 20%),mission 24,0,2631,,False,False,UNSCORABLE — no high-risk test events

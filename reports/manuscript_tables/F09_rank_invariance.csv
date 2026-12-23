@@ -1,0 +1,21 @@
+method,learner,sided,structural_class,strictly_increasing_in_point_all,order_violations_vs_point_max,kendall_tau_vs_point_min,verdict,missed_high_risk,missed_high_risk_point,max_abs_alert_difference_vs_point
+E10_naive_upper,persistence,upper,translation_of_point,True,0,0.9999999999999998,CONFIRMED - rank-identical to its point prediction,50.0,50.0,0.0
+E11_weighted_rule_upper,persistence,upper,translation_of_point,True,0,0.9999999999999998,CONFIRMED - rank-identical to its point prediction,50.0,50.0,0.0
+E10_naive_two_sided_upper_edge,persistence,two,translation_of_point,True,0,0.9999999999999998,CONFIRMED - rank-identical to its point prediction,50.0,50.0,0.0
+E11_weighted_rule_two_sided_upper_edge,persistence,two,translation_of_point,True,0,0.9999999999999998,CONFIRMED - rank-identical to its point prediction,50.0,50.0,0.0
+E10_naive_upper,GBM,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,113.0,113.0,0.0
+E11_weighted_rule_upper,GBM,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,113.0,113.0,0.0
+E10_naive_two_sided_upper_edge,GBM,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,113.0,113.0,0.0
+E11_weighted_rule_two_sided_upper_edge,GBM,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,113.0,113.0,0.0
+E10_naive_upper,GRU,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.0,101.0,0.0
+E11_weighted_rule_upper,GRU,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.0,101.0,0.0
+E10_naive_two_sided_upper_edge,GRU,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.0,101.0,0.0
+E11_weighted_rule_two_sided_upper_edge,GRU,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.0,101.0,0.0
+E10_naive_upper,MC-dropout,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.66666666666667,101.66666666666667,0.0
+E11_weighted_rule_upper,MC-dropout,upper,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.66666666666667,101.66666666666667,0.0
+E10_naive_two_sided_upper_edge,MC-dropout,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.66666666666667,101.66666666666667,0.0
+E11_weighted_rule_two_sided_upper_edge,MC-dropout,two,translation_of_point,True,0,0.9999999999999999,CONFIRMED - rank-identical to its point prediction,101.66666666666667,101.66666666666667,0.0
+E12_cqr_weighted_rule_upper,GBM,upper,translation_of_quantile_head,False,1126,0.6591537929076037,"CONFIRMED - rank-identical to its quantile head, not to the point prediction",71.33333333333333,113.0,1.0
+E12_cqr_weighted_rule_two_sided_upper_edge,GBM,two,translation_of_quantile_head,False,1095,0.6526349474128565,"CONFIRMED - rank-identical to its quantile head, not to the point prediction",49.666666666666664,113.0,1.0
+E8_bayes_upper,MC-dropout,upper,event_specific_dispersion,False,992,0.9710587764077138,EMPIRICAL - NOT rank-identical to its point prediction,101.33333333333333,101.66666666666667,1.0
+E8_bayes_two_sided_upper_edge,MC-dropout,two,event_specific_dispersion,False,1006,0.9650430788373425,EMPIRICAL - NOT rank-identical to its point prediction,101.33333333333333,101.66666666666667,1.0

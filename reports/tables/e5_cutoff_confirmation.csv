@@ -1,0 +1,4 @@
+rule,textual source,empirical confirmation,score confirmation
+prediction cutoff = 2 d,arXiv:2008.03069v2 §4.2 constraint iii,test input CDMs have min time_to_tca = 2.0002 d,LRP test-set L reproduces to 4 d.p.
+test recency filter = 1 d,arXiv:2008.03069v2 §4.2 constraint ii,100% of test events' final CDM within 1 d (E1),eligibility-filtered train row reproduces to 4 d.p.
+min CDMs per event = 2,arXiv:2008.03069v2 §4.2 constraint i,"n/a (constraint on eligibility, not on inputs)",included in the eligibility filter that reproduces Table 4

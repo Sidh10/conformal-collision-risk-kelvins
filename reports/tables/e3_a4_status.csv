@@ -1,0 +1,7 @@
+quantity,value
+proportion within tolerance (full sample),0.65
+proportion within tolerance (excl. floor-to-floor),0.5679012345679012
+pre-registered bar,0.8
+MAE log10 (full sample),1.3765537488229966
+median |Δ| log10 (full sample),0.23074145341466945
+computed / sampled,100/100

@@ -1,0 +1,4 @@
+calibration fraction,n_cal (high-risk only),median CI half-width (pp),calibration term (pp),test-set term (pp),meets 5pp bar,status
+10%,36,4.0000000000000036,4.427989307616894,2.449489742783178,True,ok
+20%,73,4.333333333333334,3.3792791591911806,2.449489742783178,True,ok
+30%,110,4.666666666666663,2.82334761499103,2.449489742783178,False,ok

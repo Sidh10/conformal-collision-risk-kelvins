@@ -1,0 +1,5 @@
+readout,bound selections at the grid maximum
+oracle_on_official_test_grid,0.10185185185185185
+selected_on_self_test,0.26851851851851855
+selected_on_self_test_rule_weighted,0.6944444444444444
+unrestricted_oracle_on_official_test,0.0

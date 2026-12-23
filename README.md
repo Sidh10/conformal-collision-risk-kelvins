@@ -2,7 +2,7 @@
 
 Coverage-valid uncertainty quantification for satellite conjunction risk, using conformal prediction on the ESA Kelvins Collision Avoidance Challenge dataset — explicitly correcting for the dataset's documented test-set selection bias and quantifying sensitivity to known label noise.
 
-**Status:** Phases 0–4 implemented (E0–E12, E14; E13 skipped). **Gate 1 passed** — GO on marginal coverage, PIVOT dropping group-conditional analysis. **Gate 2 passed** — GO on Contribution 1, with the exact-coverage claim scoped to *two-sided* split-conformal marginal coverage. **Assumption A4 resolved** as a PARTIAL HOLD, so Contribution 2 runs in its scoped-M7 form (Q-LBL-01 option (b)). **Gate 3 (venue tier) is open** and awaits Sidh's review of E14. See `DECISIONS.md` for every decision and its rationale.
+**Status:** release v1.0, the version behind the paper. Experiments E0–E12 and E14–E18 are run (E13 skipped at Gate 1), and Gates 1, 2 and 3 are passed: GO on marginal coverage, GO on two-sided weighted-conformal coverage, GO on the label-noise contribution. Assumption A4 is a PARTIAL HOLD. See `DECISIONS.md` for every decision and its rationale.
 
 The evaluation harness is validated: our implementation of the official challenge metric reproduces the published LRP and CRP baseline scores to 4 decimal places (E5).
 
@@ -15,8 +15,8 @@ Full context: `PROJECT_KNOWLEDGE.md` (what and why) → `SOFTWARE_ARCHITECTURE.m
 ## Quickstart
 
 ```bash
-git clone <repo-url>
-cd kelvins-conformal
+git clone https://github.com/Sidh10/conformal-collision-risk-kelvins
+cd conformal-collision-risk-kelvins
 uv sync --extra notebooks --extra dev --extra models
 kc ingest          # E0: downloads + checksum-verifies the dataset, freezes it read-only
 kc audit           # E1/E2/E3: renders reports/00_data_audit.html + 00b_pc_spike.html
@@ -27,18 +27,20 @@ kc conformal       # E9-E11 (Gate 2 batch) and E12/CQR; --only gate2|cqr|all
 kc labelnoise      # E14: label-noise sensitivity -> the Gate 3 input
 kc decision        # E15: decision cost at matched alert budgets (slow; refits all learners)
                    #   --only rank-audit: Proposition 1 classification; --only threshold [--smoke]: expanded analysis
+kc robustness      # E17: robustness and gap closure (--from-tables re-renders without recomputing)
+kc manuscript      # E18: builds the manuscript figures and tables from reports/tables
+kc pc-validate     # independent check of the Pc engine, one pre-registered step at a time
+kc labelnoise-convention # E14 re-run under covariance convention C3a
 ```
 
-`kc reproduce-all` regenerates every manuscript number and figure; it is not implemented yet
-(it arrives with the first manuscript figures). Available commands are only those whose
-experiments exist: `ingest`, `audit`, `baselines`, `power`, `baselines-phase2`, `conformal`,
-`labelnoise` and `decision` today.
+Prefix the commands with `uv run`, or activate the environment first. There is no single `kc reproduce-all` command yet, and no
+clean-machine reproduction has been run.
 
 No GPU required for the core pipeline; see `SOFTWARE_ARCHITECTURE.md` §9 for the full technology/compute breakdown.
 
 ## Data
 
-ESA Kelvins Collision Avoidance Challenge dataset, Zenodo DOI [10.5281/zenodo.4463683](https://doi.org/10.5281/zenodo.4463683), licensed CC-BY 4.0 by the European Space Agency. Not redistributed in this repository; `kc ingest` downloads and checksum-verifies it directly from Zenodo. If you use this dataset, cite:
+ESA Kelvins Collision Avoidance Challenge dataset, Zenodo DOI [10.5281/zenodo.4463683](https://doi.org/10.5281/zenodo.4463683), licensed CC-BY 4.0 by the European Space Agency. Not redistributed in this repository; `kc ingest` downloads and checksum-verifies it directly from Zenodo. Some result tables under `reports/` hold per-event values derived from it (event identifiers, reported and recomputed risk). If you use this dataset, cite:
 
 > Uriot, T., Izzo, D., Simões, L. F., et al. (2022). Spacecraft collision avoidance challenge: design and results of a machine learning competition. *Astrodynamics*, 6, 121–140.
 
@@ -61,7 +63,7 @@ _Updated at every gate. See `DECISIONS.md` for the authoritative log._
     - A fresh hyperparameter search per horizon.
     - Two-sided arms retained.
     - The grid is built on the internal validation split.
-    - **Full run complete** (`kc decision --only threshold`). Results are recorded in `DECISIONS.md`, awaiting Sidh's review.
+    - **Full run complete** (`kc decision --only threshold`). Results are recorded in `DECISIONS.md`.
     - **Grid ceiling fixed and re-run (2026-09-20).** The original grid topped out at the operational −6, pinning 62.3% of bound
       threshold selections; the grid is now the union of point-prediction and validated-bound percentiles on `val_inner` plus −6,
       pre-registered before the re-run. Everything read at −6 is unchanged and P1a/P1b/P1c stay exactly 0; pinning on the primary
@@ -72,7 +74,7 @@ _Updated at every gate. See `DECISIONS.md` for the authoritative log._
     - Rule-weighting restores 1 of the 4 {split, CQR} × {two-, one-sided} cells.
     - H3's shared-mechanism test is circular by construction, so it falls back to the honest null.
     - A pre-E18 audit of every coverage verdict is logged as a standing methodological note in `DECISIONS.md`: validity under shift is one-sided, while exactness on exchangeable data is two-sided. The audit's one latent finding (E12) is fixed, and no verdict changed.
-  - **E18 final consolidation: executed; the checkpoint is with Sidh.**
+  - **E18 final consolidation: executed.**
     - The two deferred display fixes are done and verified: E15 re-rendered from its computed tables
       (all 10 byte-identical; the 8 display tables differ only in the caveat), and E12 recomputed under the
       current config hash after a snapshot check confirmed all five of its published tables reproduce
@@ -87,6 +89,13 @@ _Updated at every gate. See `DECISIONS.md` for the authoritative log._
     - The final consistency audit found **no stale number in any manuscript-bound artifact**; seven findings in
       the record, the governing documents and the code are reported in `DECISIONS.md`, not fixed.
 
+## Result tables
+
+- `reports/tables/`: the tables every experiment produced, which the paper's numbers are read from.
+- `reports/manuscript_tables/`: the paper's tables, built from them by `kc manuscript`.
+- `reports/e14_c3a/`: the E14 re-run under convention C3a, beside its C0 control.
+- `reports/hashes/` and `reports/manuscript_manifest.json`: SHA-256 records the tables can be checked against.
+
 ## Reproducibility
 
 Every reported number is produced by versioned code from immutable, checksummed raw data — no manually-edited figures or tables. See `CLAUDE.md` for the full set of operating invariants. Environment is pinned (`uv.lock`); a Docker image is built at each gate release for independent reproduction.
@@ -95,3 +104,8 @@ Every reported number is produced by versioned code from immutable, checksummed 
 
 Code: MIT (see `LICENSE`). Dataset: CC-BY 4.0 (ESA), used under attribution, not redistributed.
 
+## Authors
+
+Siddharth Raj, Sneha Karale, Vishakha Umap, Shubham Singh and Shubhangi Kamble. Department of Computer Science and Engineering (Artificial Intelligence), Vishwakarma Institute of Technology, Pune, India.
+
+Implementation was assisted by AI tools under the operating rules in `CLAUDE.md`. To cite this software, see `CITATION.cff`.

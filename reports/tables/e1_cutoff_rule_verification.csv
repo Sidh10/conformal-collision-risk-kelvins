@@ -1,0 +1,4 @@
+rule,observed,holds
+test input CDMs satisfy time_to_tca >= 2.0 d (2-day prediction cutoff),min = 2.0002 d; 100.0% of rows comply,True
+test events' final CDM lies within 1.0 d of TCA (recency selection filter),max = 0.9772 d; 100.0% of events comply,True
+the same recency filter is NOT applied to train (bias check),only 71.9% of train events comply,True

@@ -1,0 +1,4 @@
+nominal,empirical_mean,empirical_sd,gap_pp_mean,mean_width,binomial_p_median
+0.8,0.7959,0.0036,-0.4122,16.1241,0.727
+0.9,0.8449,0.0042,-5.5053,20.6951,0.0
+0.95,0.8803,0.0036,-6.9674,24.6597,0.0

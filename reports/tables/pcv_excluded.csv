@@ -1,0 +1,9 @@
+set,stratum,method,event_uid,sample_index,reason
+official,floor (== -30),M3,test_1350,4,M3 not informative (rel SE 0.005119 at n 10000000)
+official,floor (== -30),M3,test_1715,6,M3 not informative (rel SE 0.02142 at n 10000000)
+official,floor (== -30),M3,test_1971,12,M3 not informative (rel SE 0.005981 at n 10000000)
+official,floor (== -30),M3,test_30,16,M3 not informative (rel SE 0.012 at n 10000000)
+official,floor (== -30),M3,test_439,19,M3 not informative (rel SE 0.0116 at n 10000000)
+official,floor (== -30),M3,test_570,24,M3 not informative (rel SE 0.005245 at n 10000000)
+official,floor (== -30),M3,test_858,28,M3 not informative (rel SE 0.02307 at n 10000000)
+official,floor (== -30),M3,test_932,29,M3 not informative (rel SE 0.009988 at n 10000000)

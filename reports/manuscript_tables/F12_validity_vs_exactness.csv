@@ -1,0 +1,6 @@
+question,case,nominal,n,coverage [95% CP CI],one-sided form (CI upper ≥ nominal),containment form (CI contains nominal),correct form for the question,forms disagree,CI wholly above nominal
+validity under shift,weighted · persistence · 2-sided,0.9,2167,"0.9262 [0.9143, 0.9368]",True,False,one-sided,True,True
+validity under shift,weighted · GBM · 2-sided,0.9,2167,"0.8957 [0.8821, 0.9083]",True,True,one-sided,False,False
+validity under shift,naive · GBM · 2-sided,0.9,2167,"0.8363 [0.8201, 0.8517]",False,False,one-sided,False,False
+exactness (exchangeable),self-split · GBM · 2-sided,0.9,2388,"0.9080 [0.8957, 0.9193]",True,True,containment,False,False
+exactness (exchangeable),self-split · persistence · 1-sided,0.8,2388,"0.9376 [0.9271, 0.9470]",True,False,containment,True,True

@@ -1,7 +1,7 @@
 # Output hash records
 
-Committed SHA-256 records of regenerated outputs. The outputs themselves (`reports/tables/`,
-`data/`) are gitignored; these records are the committed byte-level reference they can be checked
+Committed SHA-256 records of regenerated outputs. The result tables themselves
+are committed from v1.0 (`reports/tables/`, `reports/e14_c3a/`); `data/` is gitignored. These records are the committed byte-level reference they can be checked
 against. Every `sha256` is of the **exact file bytes**, the same definition the manuscript manifest
 uses (`manuscript.py`: `hashlib.sha256(path.read_bytes())`).
 

@@ -1,0 +1,9 @@
+item,finding
+H1 published statistics,"MATCH exactly: 13,154 train / 2,167 test events, 103 features"
+Challenge cutoff rules (Q-METH-02),both reproduce on the data: test inputs min time_to_tca = 2.0002 d (>= 2); 100% of test finals within 1 d
+H2 selection bias — risk axis,high-risk prevalence 2.77% (train) vs 6.92% (test) = 2.49x enrichment; KS p ~ 0
+H2 selection bias — recency axis,71.9% of train finals within 1 d of TCA vs 100% of test finals; VISIBLE and quantified (Figure 1b)
+Q-DATA-01 mission identifier,"USABLE: complete integer key, 19 missions, 18 present in both splits; per-mission high-risk counts tabulated for the Gate-1 power call"
+Q-DATA-02 floor mass,65.4% of event targets at the -30 sentinel; large but 24 log units below the threshold (answer (b))
+E2 feature dictionary,"99 safe / 2 unsafe / 2 ambiguous, covering all 103 columns"
+Missingness,50 of 103 columns show any missing values

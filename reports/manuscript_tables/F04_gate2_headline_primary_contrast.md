@@ -1,0 +1,7 @@
+### Gate 2 headline: naive vs rule-weighted two-sided coverage, and its robustness to clustering (primary_contrast)
+
+| learner | nominal | E10_coverage | E11_coverage | naive_only | weighted_only | mcnemar_p |
+|---|---|---|---|---|---|---|
+| persistence | 0.9 | 0.8579 | 0.9262 | 0 | 148 | 5.61e-45 |
+
+**Figure 4.** Rule-derived weighting restores two-sided marginal coverage on the selection-biased official test set (n = 2,167). (a) At nominal 90%, naive split conformal's under-coverage is established for every base learner (interval wholly below nominal) and the rule-weighted version's is not. The pre-registered primary contrast (persistence) moves from 0.858 to 0.926 (McNemar exact p = 5.6e-45; 148 events uncovered → covered, 0 the reverse). (b) The headline is robust to clustering events by mission (18 missions): under both the iid and the mission-level cluster bootstrap, persistence's weighted interval lies wholly above nominal (lower bounds 0.9151 and 0.9087) and its naive interval wholly below. Across the 12 learner × level cells the two schemes agree in 11; the exception — GBM at 80% — is not an improvement in coverage: the weighted point estimate is below nominal under both schemes, and the cluster verdict passes only because its wider interval can no longer establish under-coverage. Verdict: RESTORED iff the naive interval's upper bound is below nominal and the weighted one's is not — the one-sided guarantee, coverage ≥ 1 − α, so over-coverage satisfies it.

@@ -1,0 +1,11 @@
+{
+  "step": "m2",
+  "pc_validation_yaml_sha256": "7c59124f9934cb89934e81b4cc90a3223e14f7ba9d85c4c9b2ae966260977a72",
+  "base_config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
+  "git_commit": "9451035db95c208c218c729bfbc74cb45b58fee9",
+  "prereg_commit": "718bc7c744a43d3c53c98061fbf802a77431b8b9",
+  "written_utc": "2026-10-30T19:35:02Z",
+  "tables": [
+    "E:\\EDI-1\\repo\\reports\\tables\\pcv_m2.csv"
+  ]
+}

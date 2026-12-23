@@ -1,0 +1,4 @@
+calibration fraction,n_cal (all train events),n_cal (high-risk train only)
+10%,1315,36
+20%,2631,73
+30%,3946,110

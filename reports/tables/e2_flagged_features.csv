@@ -1,0 +1,5 @@
+feature,class,rationale
+event_id,unsafe,Pure event identifier; using it as a predictor memorises events and does not generalise. Excluded from any feature set (kept only for grouping/splitting).
+risk,unsafe,"This IS the prediction target (final-CDM risk). It must never be used as a concurrent feature. Only strictly pre-cutoff observed risk values may be used, and only as the explicit persistence baseline input (E5), not as a generic feature."
+max_risk_estimate,ambiguous,"Risk-adjacent: a per-CDM transform of the same covariance the risk is computed from. Temporally available pre-cutoff (safe by construction), but a reviewer may view it as a near-proxy of the label. Flagged for the Phase-3 modelling decision; conservative option is to exclude it. Not silently defaulted to safe."
+max_risk_scaling,ambiguous,"Risk-adjacent: a per-CDM transform of the same covariance the risk is computed from. Temporally available pre-cutoff (safe by construction), but a reviewer may view it as a near-proxy of the label. Flagged for the Phase-3 modelling decision; conservative option is to exclude it. Not silently defaulted to safe."

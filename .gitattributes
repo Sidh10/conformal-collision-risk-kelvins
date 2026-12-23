@@ -1,0 +1,5 @@
+# Result tables are checked by SHA-256 of their exact bytes (reports/hashes/), so git must never
+# convert their line endings.
+/reports/tables/** -text
+/reports/manuscript_tables/** -text
+/reports/e14_c3a/** -text

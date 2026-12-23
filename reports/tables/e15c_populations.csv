@@ -1,0 +1,5 @@
+,horizon_days,population,n_events,n_high_risk,n_excluded_from_common,n_excluded_high_risk
+0,2.0,horizon_full,2167,150,0,0
+1,2.0,common_across_horizons,2045,138,122,12
+2,3.0,horizon_full,2045,138,0,0
+3,3.0,common_across_horizons,2045,138,0,0

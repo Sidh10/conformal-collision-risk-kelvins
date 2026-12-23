@@ -1,0 +1,12 @@
+### CQR: adaptive widths, and the effect of rule-weighting on two- and one-sided coverage
+
+| sided | nominal | naive coverage [95% CP CI] | weighted coverage [95% CP CI] | self coverage [95% CP CI] | weighting change (pp) | naive meets coverage ≥ nominal | weighted meets coverage ≥ nominal | n (official / self-test) |
+|---|---|---|---|---|---|---|---|---|
+| two | 0.8 | 0.7736 [0.7554, 0.7910] | 0.7574 [0.7388, 0.7753] | 0.7968 [0.7801, 0.8127] | -1.62 | False | False | 2167 / 2388 |
+| two | 0.9 | 0.8653 [0.8502, 0.8793] | 0.8593 [0.8440, 0.8736] | 0.8956 [0.8826, 0.9076] | -0.6 | False | False | 2167 / 2388 |
+| two | 0.95 | 0.9220 [0.9099, 0.9330] | 0.9083 [0.8954, 0.9201] | 0.9485 [0.9389, 0.9570] | -1.37 | False | False | 2167 / 2388 |
+| upper | 0.8 | 0.8159 [0.7989, 0.8320] | 0.7603 [0.7418, 0.7782] | 0.7881 [0.7712, 0.8043] | -5.55 | True | False | 2167 / 2388 |
+| upper | 0.9 | 0.8629 [0.8477, 0.8772] | 0.8486 [0.8328, 0.8635] | 0.8925 [0.8794, 0.9047] | -1.43 | False | False | 2167 / 2388 |
+| upper | 0.95 | 0.9085 [0.8955, 0.9203] | 0.8879 [0.8738, 0.9008] | 0.9433 [0.9333, 0.9523] | -2.06 | False | False | 2167 / 2388 |
+
+**Figure 6.** Conformalized quantile regression (E12; GBM quantile heads). (a) CQR adapts: its widths vary from event to event (per-event sd 9.2 log-units at 90%) where split-conformal widths are constant, and are 4.3× narrower in the median (5.5 vs 23.6 log-units, rule-weighted; 3-seed means; the scatter shows the median seed). (b, c) Rule-derived weighting lowers CQR coverage in both arms at every level — two-sided -1.62/-0.60/-1.37 pp, one-sided -5.55/-1.43/-2.06 pp at 80%/90%/95% — and the one-sided decrease is larger at every level (one-sided: lower in 9 of 9 level × seed cells). Among the CQR arms, only one-sided CQR gains a deficit it did not have: at 80% its naive interval [0.7989, 0.8320] shows none and its weighted interval [0.7418, 0.7782] lies wholly below nominal; two-sided naive CQR already under-covers there, so weighting deepens an existing deficit. Both arms share one quantile head and differ only in the calibration quantile, and coverage is monotone in it, so lower coverage implies a lower weighted quantile; why the rule weights lower it is not claimed. The unweighted self-test covers at nominal in both sidednesses, so the machinery is not at fault. 95% Clopper–Pearson intervals, 3 seeds, n = 2,167 official-test events.

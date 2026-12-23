@@ -1,0 +1,21 @@
+,missing rate (train CDMs),missing count
+c_cn_r,6.763653356616697e-05,11
+c_cn_t,6.763653356616697e-05,11
+c_sigma_n,6.763653356616697e-05,11
+c_ct_r,6.763653356616697e-05,11
+c_sigma_t,6.763653356616697e-05,11
+c_sigma_r,6.763653356616697e-05,11
+relative_position_t,0.0,0
+relative_position_r,0.0,0
+relative_velocity_r,0.0,0
+relative_position_n,0.0,0
+relative_velocity_t,0.0,0
+relative_velocity_n,0.0,0
+t_cn_t,0.0,0
+t_cn_r,0.0,0
+t_ct_r,0.0,0
+t_sigma_n,0.0,0
+t_sigma_t,0.0,0
+t_sigma_r,0.0,0
+t_span,0.0,0
+c_span,0.0,0

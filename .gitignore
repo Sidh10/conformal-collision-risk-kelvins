@@ -7,10 +7,10 @@
 # Rendered reports (HTML) and generated figures are build outputs, re-derivable
 # from notebooks + code. The notebooks themselves ARE tracked; their HTML is not.
 /reports/*.html
-/reports/figures/
-/reports/tables/
+/reports/figures/*
+# E8's rendered figure cannot be rebuilt from saved tables, and kc manuscript needs it.
+!/reports/figures/e8_calibration_audit.*
 /reports/manuscript_figures/
-/reports/manuscript_tables/
 
 # papermill's intermediate executed notebook (deleted on success; present only
 # if a run crashed mid-way). The source notebook is tracked, its execution is not.

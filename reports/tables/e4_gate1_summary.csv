@@ -1,0 +1,13 @@
+item,value
+"Nominal level (pre-registered, PROPOSED)",90%
+"Useful-precision bar (pre-registered, PROPOSED)",5 pp half-width
+High-risk test events available (marginal),150
+Best marginal half-width achieved,5.13 pp
+Marginal coverage estimable at the bar?,NO
+Missions sharing both splits,18
+Largest single-mission high-risk test count,32
+Missions meeting the 5 pp bar,0 of 18
+Missions meeting the 10 pp bar,0 of 18
+Derived merging floor (Q-CONF-02 opt. b),200 high-risk events
+EXPERIMENT_PLAN E4 minimum bar (marginal estimable),NOT MET
+EXPERIMENT_PLAN E4 stretch bar (2-3 groups estimable),NOT MET

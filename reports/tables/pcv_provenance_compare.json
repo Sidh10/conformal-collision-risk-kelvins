@@ -1,0 +1,13 @@
+{
+  "step": "compare",
+  "pc_validation_yaml_sha256": "7c59124f9934cb89934e81b4cc90a3223e14f7ba9d85c4c9b2ae966260977a72",
+  "base_config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
+  "git_commit": "e82322e46626212195fabfd3ef1632a473872527",
+  "prereg_commit": "c3d364b949af7b31253d038e8988b4cfabba17ce",
+  "written_utc": "2026-10-29T21:57:59Z",
+  "tables": [
+    "E:\\EDI-1\\repo\\reports\\tables\\pcv_agreement.csv",
+    "E:\\EDI-1\\repo\\reports\\tables\\pcv_out_of_tolerance.csv",
+    "E:\\EDI-1\\repo\\reports\\tables\\pcv_excluded.csv"
+  ]
+}

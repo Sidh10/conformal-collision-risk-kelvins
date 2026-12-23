@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "Calibrated Collision-Risk Forecasting for Satellite Conjunction Assessment: Conformal Prediction under Documented Selection Bias and Label Noise"
+type: software
+version: "1.0"
+license: MIT
+repository-code: https://github.com/Sidh10/conformal-collision-risk-kelvins
+authors:
+  - family-names: Raj
+    given-names: Siddharth
+    affiliation: "Vishwakarma Institute of Technology, Pune, India"
+  - family-names: Karale
+    given-names: Sneha
+    affiliation: "Vishwakarma Institute of Technology, Pune, India"
+  - family-names: Umap
+    given-names: Vishakha
+    affiliation: "Vishwakarma Institute of Technology, Pune, India"
+  - family-names: Singh
+    given-names: Shubham
+    affiliation: "Vishwakarma Institute of Technology, Pune, India"
+  - family-names: Kamble
+    given-names: Shubhangi
+    affiliation: "Vishwakarma Institute of Technology, Pune, India"
+keywords:
+  - conformal prediction
+  - satellite conjunction assessment
+  - collision risk
+  - uncertainty quantification

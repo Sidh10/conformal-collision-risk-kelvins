@@ -1,0 +1,3 @@
+split,events,high-risk events,high-risk prevalence [95% CI],enrichment vs train,latest CDM within 1 d of TCA
+train,13154,365,"0.0277 [0.0249, 0.0306]",1.0,0.7194
+test,2167,150,"0.0692 [0.0591, 0.0798]",2.495,1.0
