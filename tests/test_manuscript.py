@@ -63,6 +63,9 @@ def _needs_tables():
     tables = cfg.path("tables_dir")
     if not (tables / "e17_coverage_restoration_matrix.csv").exists() or not (tables / "e12_adaptivity.csv").exists():
         pytest.skip("experiment tables not present (full-data artifacts are not in CI)")
+    # The tables are committed from v1.0, but F01 is also drawn from the processed dataset, which is not.
+    if not cfg.path("events_parquet").exists():
+        pytest.skip("processed dataset not present (run `kc audit`; full-data artifacts are not in CI)")
     return cfg
 
 
