@@ -8349,6 +8349,21 @@ Not affected and not re-run: E0 to E10, the Bayesian baseline, the point predict
 **Drafted by:** Claude Code, at Sidh's instruction (2026-12-26).
 
 
+### 2026-12-26 — E11-LS amendment approved (Sidh); saved searches copied
+
+**Decision:** the E11-LS amendment above is approved as drafted, with both recommended options: **Choice 1 (a)**, the new weights become the reported correction with the original beside them; **Choice 2 (a)**, no high-risk-only calibration.
+
+**Decided by:** Sidh, on the project thread on 2026-12-26 (03:43 IST), by answering "go on" to "Do you approve the E11-LS amendment as drafted, including both choices, so I can write the code and run it on your laptop?".
+
+**Saved searches (§G item 2):** five files copied from the older checkout into `artifacts/search_cache/`; the 2-day GBM file already here (`7569e7a4…`) was not replaced. SHA-256:
+- 2-day (`00d1cb2ddd3bf10c`): `e7_sequence` `bade8657…`, `e8_mcdropout` `83c0a894…`;
+- 3-day (`347d68f98a3fbedd`): `e6_gbm` `74b9985c…`, `e7_sequence` `97abf65d…`, `e8_mcdropout` `855144e0…`.
+
+**Not authorised by this:** any manuscript change, push, merge or release.
+
+**Recorded by:** Claude Code, at Sidh's instruction (2026-12-26).
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
