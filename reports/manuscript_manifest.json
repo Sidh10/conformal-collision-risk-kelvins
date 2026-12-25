@@ -1,7 +1,7 @@
 {
   "experiment": "E18 Part B — manuscript figures and tables",
   "command": "kc manuscript",
-  "builder_git_commit": "9324e60aff4db5769150807ff9ca4215b0f188ca",
+  "builder_git_commit": "57d2de8a416b5724a3b56af534cf47fe3475f84d",
   "builder_tree_clean": true,
   "config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
   "experiments": {
