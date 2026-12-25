@@ -119,6 +119,24 @@ class Interval:
         return self.hi - self.lo
 
 
+class StructuredTestWeight:
+    """A test weight that is not one shared number (E11-LS amendment, DECISIONS.md 2026-12-26).
+
+    The interval functions pass a scalar ``test_weight`` straight to ``conformal_quantile``.
+    When they are given an instance of this class instead, they delegate to it, because the
+    quantile then depends on the candidate label or on the test event.
+    """
+
+    def upper(self, ref, scores, alpha, weights) -> Interval:
+        raise NotImplementedError
+
+    def band(self, ref_lo, ref_hi, scores, alpha, weights) -> Interval:
+        raise NotImplementedError
+
+    def describe(self, scores, alpha, weights) -> dict:
+        raise NotImplementedError
+
+
 def absolute_residual_scores(y_cal: np.ndarray, pred_cal: np.ndarray) -> np.ndarray:
     """Two-sided nonconformity score V_i = |y_i - pred_i| (symmetric intervals)."""
     return np.abs(np.asarray(y_cal, dtype=float) - np.asarray(pred_cal, dtype=float))
@@ -140,7 +158,7 @@ def split_interval(
     *,
     sided: str = "two",
     weights: np.ndarray | None = None,
-    test_weight: float | None = None,
+    test_weight: float | StructuredTestWeight | None = None,
 ) -> Interval:
     """Assemble a (possibly weighted) split-conformal interval on the test points.
 
@@ -151,6 +169,12 @@ def split_interval(
     a likelihood-ratio vector gives weighted conformal (E11).
     """
     pred_test = np.asarray(pred_test, dtype=float)
+    if isinstance(test_weight, StructuredTestWeight):
+        if sided == "two":
+            return test_weight.band(pred_test, pred_test, scores_cal, alpha, weights)
+        if sided == "upper":
+            return test_weight.upper(pred_test, scores_cal, alpha, weights)
+        raise ValueError(f"sided must be 'two' or 'upper', got {sided!r}")
     q = conformal_quantile(scores_cal, alpha, weights=weights, test_weight=test_weight)
     if sided == "two":
         return Interval(lo=pred_test - q, hi=pred_test + q)

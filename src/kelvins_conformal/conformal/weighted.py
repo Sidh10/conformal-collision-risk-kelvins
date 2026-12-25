@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import diagnostics as diag
-from .split import Interval, conformal_quantile
+from .split import Interval, StructuredTestWeight, conformal_quantile, split_interval
 from .weights import WeightVector
 
 
@@ -92,10 +92,14 @@ def weighted_interval(
         alpha_eff = max(alpha - clip.bias_delta, 1e-6)
 
     # --- the weighted quantile and interval ---
-    q = conformal_quantile(
+    structured = isinstance(weights.test_weight, StructuredTestWeight)
+    q = float("nan") if structured else conformal_quantile(
         scores_cal, alpha_eff, weights=w_used, test_weight=weights.test_weight
     )
-    if sided == "two":
+    if structured:
+        interval = split_interval(pred_test, scores_cal, alpha_eff, sided=sided,
+                                  weights=w_used, test_weight=weights.test_weight)
+    elif sided == "two":
         interval = Interval(lo=pred_test - q, hi=pred_test + q)
     elif sided == "upper":
         interval = Interval(lo=np.full_like(pred_test, -np.inf), hi=pred_test + q)
@@ -115,9 +119,11 @@ def weighted_interval(
         "clipped_fraction": float(clip.clipped_fraction) if clip is not None else 0.0,
         "clip_bias_delta": float(clip.bias_delta) if clip is not None else 0.0,
         "quantile": float(q),
-        "test_weight": float(weights.test_weight),
+        "test_weight": float("nan") if structured else float(weights.test_weight),
         "weight_method": weights.method,
     }
+    if structured:
+        diagnostics.update(weights.test_weight.describe(scores_cal, alpha_eff, w_used))
     return WeightedResult(
         interval=interval, alpha_effective=alpha_eff, alpha_nominal=alpha,
         weight_method=weights.method, diagnostics=diagnostics,
