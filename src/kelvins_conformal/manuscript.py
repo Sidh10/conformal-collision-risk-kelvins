@@ -59,13 +59,18 @@ from .robustness import (
 # first four the adjacent gate. Aqua and yellow sit below 3:1 contrast on the surface, so
 # every figure ships with its table (the relief rule) and every series also carries its
 # own marker, which keeps identity readable in greyscale print (REVIEWER_CHECKLIST F4).
-SURFACE, INK, INK2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
+SURFACE, INK, INK2, MUTED, GRID, AXIS = "#ffffff", "#0b0b0b", "#3b3a38", "#6b6a66", "#ebeae6", "#8f8d87"
 S1, S2, S3, S4 = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
+# Violet replaces yellow where a fourth hue shares a panel with orange: {S1, S2, S3, S5} passes
+# the all-pairs CVD and normal-vision gates on white (validated 2026-12-26).
+S5 = "#4a3aa7"
 MARK = ("o", "s", "^", "D")
 # Status colours are reserved for state and always travel with a text label.
 GOOD, CRITICAL = "#0ca30c", "#d03b3b"
+GOOD_TEXT = "#0a7a0a"      # GOOD darkened for small text on white
 
 DOUBLE_COL_IN, SINGLE_COL_IN = 7.2, 3.5     # Elsevier double / single column (190 / 90 mm)
+TEXT_IN = 6.5       # text width of the cas-sc paper: figures drawn at printed size keep their font sizes
 
 LEARNERS = ("persistence", "gbm", "gru", "mc_dropout")
 LEARNER_LABEL = {"persistence": "persistence", "gbm": "GBM", "gru": "GRU", "mc_dropout": "MC-dropout"}
@@ -78,10 +83,15 @@ def _style():
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({
-        "font.family": "sans-serif", "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+        # Arial is Elsevier's preferred artwork font; DejaVu Sans supplies glyphs it lacks (ticks, crosses).
+        "font.family": ["Arial", "DejaVu Sans"], "mathtext.fontset": "custom",
+        "mathtext.rm": "Arial", "mathtext.it": "Arial:italic",
+        "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
+        "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
         "axes.edgecolor": AXIS, "axes.linewidth": 0.6, "axes.labelcolor": INK2,
-        "axes.titlecolor": INK, "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+        "axes.titlecolor": INK, "text.color": INK, "xtick.color": AXIS, "ytick.color": AXIS,
+        "xtick.labelcolor": INK2, "ytick.labelcolor": INK2, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+        "xtick.major.size": 3, "ytick.major.size": 3,
         "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "grid.linestyle": "-",
         "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False,
         "lines.linewidth": 1.5, "lines.markersize": 5, "savefig.dpi": 300,
@@ -96,6 +106,19 @@ def _nominal_line(ax, y=0.0, *, horizontal=True, label=None):
     """The one dashed line on any figure: a threshold, never a gridline."""
     kw = {"color": INK, "lw": 0.9, "ls": (0, (4, 3)), "zorder": 1, "label": label}
     return ax.axhline(y, **kw) if horizontal else ax.axvline(y, **kw)
+
+
+def _panel_title(ax, text: str) -> None:
+    ax.set_title(text, loc="left", pad=7)
+
+
+def _interval(ax, x, y, lo, hi, *, axis, colour, marker, label=None, hollow=False, line="none", ms=5.5):
+    """Point estimates with their intervals: the one mark every coverage figure uses."""
+    v, lo, hi = (np.atleast_1d(np.asarray(u, float)) for u in ((y if axis == "y" else x), lo, hi))
+    err = {f"{axis}err": [v - lo, hi - v]}
+    return ax.errorbar(x, y, **err, fmt=marker, ls=line, color=colour, ecolor=colour, ms=ms, mew=1.1,
+                       mfc=SURFACE if hollow else colour, mec=colour, capsize=0, elinewidth=1.3, lw=1.1,
+                       label=label, zorder=3)
 
 
 def _git(*args: str) -> str:
@@ -379,24 +402,39 @@ def build_f01_selection_bias(b: Builder) -> None:
     if ev["target_log_risk"].max() > 0:
         raise ValueError("a log10 Pc above 0 would fall outside the histogram")
 
-    risk_edges = np.linspace(np.floor(ev["target_log_risk"].min()), 0.0, 61)
-    t, step = ev["target_time_to_tca"], 0.1
-    t_edges = np.arange(np.floor(t.min() / step) * step, np.ceil(t.max() / step) * step + step / 2, step)
-    fig, (a, c) = plt.subplots(1, 2, figsize=(DOUBLE_COL_IN, 2.6))
-    for d, colour, label in ((tr, S1, "train"), (te, S2, "official test")):
-        kw = {"density": True, "histtype": "step", "lw": 1.4, "color": colour, "label": f"{label} (n = {len(d):,})"}
-        a.hist(d["target_log_risk"], bins=risk_edges, **kw)
-        c.hist(d["target_time_to_tca"], bins=t_edges, **kw)
-    a.set_yscale("log")
-    _nominal_line(a, thr, horizontal=False)
-    a.set(xlabel="final-CDM risk  [log$_{10}$ Pc]", ylabel="density (log scale)",
-          title=f"(a) Final risk (high-risk threshold {thr:g} dashed)")
+    # Panel (a) draws every bin except the one holding the reporting floor, whose share is
+    # written in the panel: on a common axis that single bar would flatten the distribution.
+    floor = float(ev["target_log_risk"].min())
+    at_floor = {s: float((d["target_log_risk"] == floor).mean()) for d, s in ((tr, "train"), (te, "test"))}
+    risk_edges = np.arange(np.floor(floor), 0.5, 1.0)
+    _require(floor == risk_edges[0] and thr in risk_edges, "the floor and the threshold are bin edges")
+    fig, (a, c) = plt.subplots(1, 2, figsize=(TEXT_IN, 2.55), gridspec_kw={"width_ratios": [1.15, 1]})
+    series = ((tr, S1, "Training pool"), (te, S2, "Official test set"))
+    a.axvspan(thr, 0, color=GRID, alpha=0.6, lw=0, zorder=0)
+    for d, colour, label in series:
+        above = d.loc[d["target_log_risk"] > floor, "target_log_risk"]
+        share = 100 * np.histogram(above, bins=risk_edges)[0] / len(d)      # % of ALL events of the split
+        a.stairs(share, risk_edges, color=colour, lw=1.5, label=label, zorder=3)
+        if d is tr:
+            a.stairs(share, risk_edges, color=colour, alpha=0.15, fill=True, lw=0, zorder=2)
+        x = np.sort(d["target_time_to_tca"].to_numpy())
+        c.step(np.r_[x[0], x, 7.0], np.r_[0, 100 * np.arange(1, len(x) + 1) / len(x), 100], where="post",
+               color=colour, lw=1.5, label=label, zorder=3)
+    a.set(xlabel="Final-CDM risk, log$_{10}$ Pc", ylabel="Events per bin (% of set)", xlim=(floor, 0))
+    a.set_ylim(0, a.get_ylim()[1] * 1.32)
+    a.text(thr / 2, 0.97, "high risk", transform=a.get_xaxis_transform(), ha="center", va="top", fontsize=7.5, color=INK2)
+    a.text(0.03, 0.97, f"Not drawn: events at the {floor:.0f} floor".replace("-", "\u2212")
+           + f"\n{at_floor['train']:.1%} of training, {at_floor['test']:.1%} of test",
+           transform=a.transAxes, ha="left", va="top", fontsize=7.5, color=INK2, linespacing=1.35)
+    _panel_title(a, "(a) Final risk")
     _nominal_line(c, rec, horizontal=False)
-    c.set(xlabel="time to TCA of the latest CDM  [days]", ylabel="density",
-          title=f"(b) Recency (the {rec:g}-day test filter dashed)")
-    a.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.07, 1.0))
-    c.legend(frameon=False, loc="upper right")
-    fig.tight_layout()
+    c.set(xlabel="Time to TCA of the latest CDM (days)", ylabel="Cumulative share of events (%)", xlim=(-0.3, 7), ylim=(0, 104))
+    c.text(rec + 0.15, 6, f"{rec:g}-day test filter", ha="left", va="bottom", fontsize=7.5, color=INK2)
+    _panel_title(c, "(b) Recency of the latest CDM")
+    for ax in (a, c):
+        ax.grid(axis="x", visible=False)
+    fig.tight_layout(w_pad=2.0, rect=(0, 0.08, 1, 1))
+    fig.legend(*a.get_legend_handles_labels(), frameon=False, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
 
     p_tr, p_te = float(prev.loc["train", "prevalence"]), float(prev.loc["test", "prevalence"])
     ks = tests["KS p"]
@@ -406,8 +444,9 @@ def build_f01_selection_bias(b: Builder) -> None:
         f"{float(prev.loc['test', 'enrichment vs train']):.2f}-fold enrichment (two-sample KS p = {ks.iloc[0]:.1e}). "
         f"(b) Time to TCA of each event's latest CDM: every test event ({rec_te:.0%}) has its latest CDM within "
         f"{rec:g} day of TCA, the organisers' documented recency filter, against {rec_tr:.1%} of training events "
-        f"(KS p = {ks.iloc[1]:.1e}). Step histograms, density-normalised; n = {len(tr):,} training and "
-        f"{len(te):,} test events.")
+        f"(KS p = {ks.iloc[1]:.1e}). (a) Shares of all events in 1-log-unit bins; events at the reporting floor "
+        f"log10 Pc = {floor:g} ({at_floor['train']:.1%} of training, {at_floor['test']:.1%} of test) are not drawn. "
+        f"(b) Empirical cumulative distributions. n = {len(tr):,} training and {len(te):,} test events.")
     b.save_figure(art, fig)
     t_out = pd.DataFrame([{
         "split": s, "events": int(prev.loc[s, "events"]), "high-risk events": int(prev.loc[s, "high-risk events"]),
@@ -606,36 +645,33 @@ def build_f04_gate2_headline(b: Builder) -> None:
                          "verdict (coverage ≥ nominal)": v["verdict"]})
     _require(all(verdicts[(lrn, prim)] == RESTORED for lrn in LEARNERS), f"RESTORED for every learner at {prim}")
 
-    fig, (a, bb) = plt.subplots(1, 2, figsize=(DOUBLE_COL_IN, 2.8), gridspec_kw={"width_ratios": [1.2, 1]})
+    fig, (a, bb) = plt.subplots(1, 2, figsize=(TEXT_IN, 2.85), sharey=True, gridspec_kw={"width_ratios": [1, 1.25]})
     p = two[np.isclose(two["nominal"], prim)]
-    for j, (meth, colour, mk, lab) in enumerate((("E10_naive_official", S1, MARK[0], "naive split conformal (E10)"),
-                                                 ("E11_weighted_rule", S2, MARK[1], "rule-weighted (E11)"))):
-        g = p[p["method"] == meth].set_index("learner").reindex(LEARNERS)
-        x = np.arange(len(LEARNERS)) + (j - 0.5) * 0.28
-        a.errorbar(x, g["coverage_mean"], yerr=[g["coverage_mean"] - g["cp_lo_mean"], g["cp_hi_mean"] - g["coverage_mean"]],
-                   fmt=mk, color=colour, ms=5, capsize=2, lw=1.2, label=lab)
-    _nominal_line(a, prim)
-    a.set_xticks(np.arange(len(LEARNERS)))
-    a.set_xticklabels([LEARNER_LABEL[x] for x in LEARNERS])
-    a.set(ylabel="empirical coverage", title=f"(a) Official test set, nominal {_lvl(prim)}, 95% CP intervals")
-    a.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
-
+    arms = (("E10_naive_official", S1, MARK[0], "Naive"), ("E11_weighted_rule", S2, MARK[1], "Rule-weighted"))
     rb = cb[(cb["sided"] == "two") & np.isclose(cb["nominal"], prim)]
     lrn_b = [x for x in LEARNERS if x in set(rb["learner"])]
-    for j, (meth, colour) in enumerate((("E10_naive_official", S1), ("E11_weighted_rule", S2))):
+    for j, (meth, colour, mk, lab) in enumerate(arms):
+        g = p[p["method"] == meth].set_index("learner").reindex(LEARNERS)
+        _interval(a, np.arange(len(LEARNERS)) + (j - 0.5) * 0.26, g["coverage_mean"], g["cp_lo_mean"], g["cp_hi_mean"],
+                  axis="y", colour=colour, marker=mk)
         g = rb[rb["method"] == meth].set_index("learner").reindex(lrn_b)
-        for k, (scheme, mk) in enumerate((("iid", MARK[0] if j == 0 else MARK[1]), ("cluster", MARK[2]))):
-            x = np.arange(len(lrn_b)) + (j - 0.5) * 0.4 + (k - 0.5) * 0.15
-            lo, hi = g[f"{scheme}_lo"], g[f"{scheme}_hi"]
-            bb.errorbar(x, g["coverage"], yerr=[g["coverage"] - lo, hi - g["coverage"]], fmt=mk, color=colour, ms=4.5,
-                        capsize=2, lw=1.2, mfc=colour if scheme == "iid" else SURFACE,
-                        label=f"{'naive' if j == 0 else 'weighted'}, {scheme} bootstrap")
-    _nominal_line(bb, prim)
-    bb.set_xticks(np.arange(len(lrn_b)))
-    bb.set_xticklabels([LEARNER_LABEL[x] for x in lrn_b])
-    bb.set(title=f"(b) iid vs mission-cluster bootstrap (E17), {_lvl(prim)}")
-    bb.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, fontsize=6.2)
-    fig.tight_layout()
+        for k, scheme in enumerate(("iid", "cluster")):
+            _interval(bb, np.arange(len(lrn_b)) + (j - 0.5) * 0.42 + (k - 0.5) * 0.19, g["coverage"],
+                      g[f"{scheme}_lo"], g[f"{scheme}_hi"], axis="y", colour=colour, marker=mk, hollow=scheme == "cluster",
+                      label=lab if scheme == "iid" else f"{lab}, resampled by mission")
+    for ax, names in ((a, LEARNERS), (bb, lrn_b)):
+        _nominal_line(ax, prim)
+        ax.set_xticks(np.arange(len(names)))
+        ax.set_xticklabels([LEARNER_LABEL[x].replace("persistence", "Persistence") for x in names])
+        ax.set_xlim(-0.5, len(names) - 0.5)
+        ax.grid(axis="x", visible=False)
+        ax.tick_params(axis="x", length=0)
+    a.set_ylabel(f"Coverage (nominal {_lvl(prim)} dashed)")
+    _panel_title(a, "(a) 95% Clopper\u2013Pearson intervals")
+    _panel_title(bb, "(b) 95% bootstrap intervals, by event and by mission")
+    fig.tight_layout(w_pad=1.5, rect=(0, 0.13, 1, 1))
+    fig.legend(*bb.get_legend_handles_labels(), frameon=False, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0),
+               columnspacing=2.5)
 
     head = verdict[(verdict["learner"] == "persistence") & np.isclose(verdict["nominal"], prim)].set_index("scheme")
     _require(bool((head["verdict"] == RESTORED).all() and (head["weighted_lo"] > prim).all()),
@@ -871,33 +907,39 @@ def build_f07_labelnoise(b: Builder) -> None:
     width_gbm = float(_row(w_all, method="E11_weighted_rule", learner="gbm", scale=1.0)["median_width_mean"])
     width_cqr = float(_row(w_all, method="E12_cqr_weighted_rule", learner="gbm", scale=1.0)["median_width_mean"])
     _require(width > width_gbm > width_cqr, "persistence's intervals are the widest")
-    series = [("E11_weighted_rule", "persistence", "rule-weighted, persistence", S1, MARK[0]),
+    # Colours follow the method across Figures 4, 7, 9 and 11: naive blue, rule-weighted orange, CQR green.
+    series = [("E11_weighted_rule", "persistence", "rule-weighted, persistence", S5, MARK[3]),
               ("E11_weighted_rule", "gbm", "rule-weighted, GBM", S2, MARK[1]),
               ("E12_cqr_weighted_rule", "gbm", "rule-weighted CQR, GBM", S3, MARK[2]),
-              ("E10_naive_official", "gbm", "naive, GBM", S4, MARK[3])]
+              ("E10_naive_official", "gbm", "naive, GBM", S1, MARK[0])]
     whole = c9[(c9["arm"] == "direct") & (c9["population"] == "m7_all")]
     tr = trend[(trend["arm"] == "direct") & (trend["population"] == "m7_all") & np.isclose(trend["nominal"], prim)]
 
-    fig, (a, c) = plt.subplots(1, 2, figsize=(DOUBLE_COL_IN, 2.7), gridspec_kw={"width_ratios": [1, 1.35]})
-    for j, (arm, colour, mk) in enumerate((("direct", S1, MARK[0]), ("anchored", S2, MARK[1]))):
+    fig, (a, c) = plt.subplots(1, 2, figsize=(TEXT_IN, 3.0), sharey=True, gridspec_kw={"width_ratios": [1, 1.25]})
+    for j, arm in enumerate(("direct", "anchored")):
         g = prim_curve[prim_curve["arm"] == arm].sort_values("scale")
-        x = g["scale"] + (j - 0.5) * 0.03
-        a.errorbar(x, g["coverage_mean"], yerr=[g["coverage_mean"] - g["cp_lo_mean"], g["cp_hi_mean"] - g["coverage_mean"]],
-                   fmt=mk + "-", color=colour, ms=4.5, capsize=2, lw=1.2, label=f"{arm} labels")
-    _nominal_line(a, prim)
-    a.set(xlabel="covariance scale s", ylabel="coverage",
-          title=f"(a) Primary: high-risk stratum (n = {int(prim_curve['n'].iloc[0])}), persistence")
-    a.legend(frameon=False, loc="lower right")
-    for meth, lrn, lab, colour, mk in series:
+        _interval(a, g["scale"] + (j - 0.5) * 0.07, g["coverage_mean"], g["cp_lo_mean"], g["cp_hi_mean"], axis="y",
+                  colour=S5, marker=MARK[3], hollow=arm == "anchored", label=f"{arm.capitalize()} labels")
+    a.text(0.5, 0.46, f"{flat_value:.3f} at all {prim_curve['scale'].nunique()} scales,\nidentical for both label sets",
+           transform=a.transAxes, ha="center", va="top", fontsize=7.5, color=INK2, linespacing=1.35)
+    _panel_title(a, f"(a) High-risk events (n = {int(prim_curve['n'].iloc[0])})")
+    for j, (meth, lrn, lab, colour, mk) in enumerate(series):
         g = whole[(whole["method"] == meth) & (whole["learner"] == lrn)].sort_values("scale")
-        c.errorbar(g["scale"], g["coverage_mean"], yerr=[g["coverage_mean"] - g["cp_lo_mean"],
-                                                        g["cp_hi_mean"] - g["coverage_mean"]],
-                   fmt=mk + "-", color=colour, ms=4.5, capsize=2, lw=1.2, label=lab)
-    _nominal_line(c, prim)
-    c.set(xlabel="covariance scale s", ylabel="coverage",
-          title=f"(b) All events (n = {int(whole['n'].iloc[0]):,}), direct labels")
-    c.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=6.4)
-    fig.tight_layout()
+        _interval(c, g["scale"] + (j - 1.5) * 0.02, g["coverage_mean"], g["cp_lo_mean"], g["cp_hi_mean"], axis="y",
+                  colour=colour, marker=mk, line="-", ms=5, label=lab[0].upper() + lab[1:])
+    _panel_title(c, f"(b) All events (n = {int(whole['n'].iloc[0]):,}), direct labels")
+    for ax in (a, c):
+        _nominal_line(ax, prim)
+        ax.set_xlabel("Covariance scale s")
+        ax.set_xticks(sorted(whole["scale"].unique()))
+        ax.grid(axis="x", visible=False)
+    a.set_ylabel(f"Coverage (nominal {_lvl(prim)} dashed)")
+    a.set_ylim(0.76, 1.0)
+    fig.tight_layout(w_pad=1.5, rect=(0, 0.13, 1, 1))
+    for ax, ncol in ((a, 1), (c, 2)):
+        box = ax.get_position()
+        fig.legend(*ax.get_legend_handles_labels(), frameon=False, loc="upper center", ncol=ncol,
+                   bbox_to_anchor=((box.x0 + box.x1) / 2, 0.145), columnspacing=1.5)
 
     def trend_str(meth, lrn, lab):
         g = whole[(whole["method"] == meth) & (whole["learner"] == lrn)].sort_values("scale")
@@ -948,27 +990,31 @@ def build_f08_conditional(b: Builder) -> None:
                    "Marginal vs high-risk-conditional coverage (E14, s = 1)", ("E14",))
     cc, cov = b.table("e14_conditional_coverage_anomaly_ci"), b.table("e14_coverage")
     prim = b.cfg.power.nominal_coverage_primary
-    methods = [("E11_weighted_rule", "persistence", "rule-weighted\npersistence"),
-               ("E11_weighted_rule", "gbm", "rule-weighted\nGBM"),
-               ("E12_cqr_weighted_rule", "gbm", "rule-weighted\nCQR (GBM)")]
+    methods = [("E11_weighted_rule", "persistence", "Rule-weighted\npersistence"),
+               ("E11_weighted_rule", "gbm", "Rule-weighted\nGBM"),
+               ("E12_cqr_weighted_rule", "gbm", "Rule-weighted\nCQR (GBM)")]
     marg = {(m, l_): _row(cov, arm="direct", population="m7_all", method=m, learner=l_, nominal=float(prim), scale=1.0)
             for m, l_, _ in methods}
-    fig, ax = plt.subplots(figsize=(DOUBLE_COL_IN * 0.62, 2.6))
+    fig, ax = plt.subplots(figsize=(TEXT_IN * 0.75, 2.75))
     y = np.arange(len(methods))[::-1]
-    series = [("all events, direct labels", S3, MARK[2], lambda m, l_: marg[(m, l_)]),
-              ("high-risk, anchored labels", S1, MARK[0], lambda m, l_: _row(cc, arm="anchored", method=m, learner=l_)),
-              ("high-risk, direct labels", S2, MARK[1], lambda m, l_: _row(cc, arm="direct", method=m, learner=l_))]
-    for j, (lab, colour, mk, get) in enumerate(series):
+    series = [("All events", INK2, MARK[3], False, lambda m, l_: marg[(m, l_)]),
+              ("High-risk, anchored labels", S5, MARK[0], False, lambda m, l_: _row(cc, arm="anchored", method=m, learner=l_)),
+              ("High-risk, direct labels", S5, MARK[0], True, lambda m, l_: _row(cc, arm="direct", method=m, learner=l_))]
+    for j, (lab, colour, mk, hollow, get) in enumerate(series):
         rs = [get(m, l_) for m, l_, _ in methods]
-        v = np.array([r.coverage_mean for r in rs])
-        lo, hi = np.array([r.boot_lo_mean for r in rs]), np.array([r.boot_hi_mean for r in rs])
-        ax.errorbar(v, y + (1 - j) * 0.2, xerr=[v - lo, hi - v], fmt=mk, color=colour, ms=5, capsize=2, lw=1.2, label=lab)
+        _interval(ax, [r.coverage_mean for r in rs], y + (1 - j) * 0.24, [r.boot_lo_mean for r in rs],
+                  [r.boot_hi_mean for r in rs], axis="x", colour=colour, marker=mk, hollow=hollow, label=lab, ms=5 if mk == MARK[3] else 6.5)
     _nominal_line(ax, prim, horizontal=False)
+    for edge in y[:-1] - 0.5:
+        ax.axhline(edge, color=GRID, lw=0.8, zorder=0)
     ax.set_yticks(y)
     ax.set_yticklabels([m[2] for m in methods])
-    ax.set(xlabel=f"coverage at nominal {_lvl(prim)} (dashed)", xlim=(0, 1.02))
-    ax.legend(frameon=False, loc="upper left", fontsize=6.4)
-    fig.tight_layout()
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set(xlabel=f"Coverage (nominal {_lvl(prim)} dashed)", xlim=(0, 1.02), ylim=(-0.5, len(methods) - 0.5))
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(*ax.get_legend_handles_labels(), frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0),
+               columnspacing=1.4, handletextpad=0.5)
 
     g_a, q_a = _row(cc, arm="anchored", method="E11_weighted_rule", learner="gbm"), \
         _row(cc, arm="anchored", method="E12_cqr_weighted_rule", learner="gbm")
@@ -990,7 +1036,8 @@ def build_f08_conditional(b: Builder) -> None:
           "so the conditional shortfall is a disclosed and characterised limitation of the narrow, informative "
           "methods — a separate question from whether their marginal guarantee holds (it does for rule-weighted split "
           "conformal, Figure 4; it does not for rule-weighted CQR, Figures 6 and 11). 95% event-level "
-          "percentile-bootstrap intervals (seed-averaged); descriptive, not tested against nominal.")
+          "percentile-bootstrap intervals (seed-averaged; for all events, about as wide as the marker); descriptive, "
+          "not tested against nominal.")
     b.save_figure(art, fig)
     t = cc.copy()
     t["learner"] = t["learner"].map(LEARNER_LABEL)
@@ -1025,34 +1072,40 @@ def build_f09_rank_invariance(b: Builder) -> None:
     _require(not cls["verdict"].str.contains("CONTRADICT", case=False).any(), "no method contradicts Proposition 1")
     ta = alerts[alerts["method"].isin(set(trans["method"]))]
     _require(bool((ta["max_abs_alert_difference_vs_point"] == 0).all()), "translation arms alert-identical to point")
-    klass = {"point": ("point prediction", S1, MARK[0], False),
-             "E10_naive_upper": ("split conformal bound (E10)", S1, "o", True),
-             "E11_weighted_rule_upper": ("rule-weighted bound (E11)", S1, "s", True),
-             "E12_cqr_weighted_rule_upper": ("CQR bound (quantile head)", S2, MARK[1], False),
-             "E8_bayes_upper": ("Bayesian bound (E8, event-specific σ)", S3, MARK[2], False)}
-    fig, ax = plt.subplots(figsize=(SINGLE_COL_IN * 1.25, 2.9))
-    seen = set()
-    for i, lrn in enumerate(LEARNERS):
-        g = s[s["learner"] == lrn]
-        for j, (meth, (lab, colour, mk, hollow)) in enumerate(klass.items()):
-            r = g[g["method"] == meth]
-            if r.empty:
-                continue
-            r = r.iloc[0]
-            yy = len(LEARNERS) - 1 - i + {"point": 0.0, "E10_naive_upper": 0.0, "E11_weighted_rule_upper": 0.0,
-                                          "E12_cqr_weighted_rule_upper": -0.3, "E8_bayes_upper": -0.3}[meth]
-            ax.errorbar(r.missed_high_risk, yy, xerr=[[r.missed_high_risk - r.missed_high_risk_lo],
-                                                      [r.missed_high_risk_hi - r.missed_high_risk]],
-                        fmt=mk, color=colour, mfc=SURFACE if hollow else colour,
-                        ms={"E10_naive_upper": 9, "E11_weighted_rule_upper": 12}.get(meth, 5),
-                        capsize=2, lw=1.0 if not hollow else 0, label=None if lab in seen else lab, zorder=4 - j)
-            seen.add(lab)
-    ax.set_yticks(np.arange(len(LEARNERS))[::-1])
-    ax.set_yticklabels([LEARNER_LABEL[x] for x in LEARNERS])
+    # One line per bound, in a fixed order: identical rankings then show as markers in a vertical line.
+    klass = {"point": ("Point prediction", INK2, MARK[3], True),
+             "E10_naive_upper": ("Split conformal bound", S1, MARK[0], False),
+             "E11_weighted_rule_upper": ("Rule-weighted bound", S2, MARK[1], False),
+             "E12_cqr_weighted_rule_upper": ("Rule-weighted CQR bound", S3, MARK[2], False),
+             "E8_bayes_upper": ("Bayesian bound", S5, "v", False)}
+    fig, ax = plt.subplots(figsize=(TEXT_IN * 0.75, 3.7))
+    pos, ticks, edges = 0.0, [], []
+    handles: dict[str, object] = {}
+    for lrn in LEARNERS:
+        g = s[s["learner"] == lrn].set_index("method")
+        present = [meth for meth in klass if meth in g.index]
+        ys = pos - np.arange(len(present))
+        for yy, meth in zip(ys, present, strict=True):
+            lab, colour, mk, hollow = klass[meth]
+            r = g.loc[meth]
+            h = _interval(ax, r.missed_high_risk, yy, r.missed_high_risk_lo, r.missed_high_risk_hi, axis="x",
+                          colour=colour, marker=mk, hollow=hollow)
+            handles.setdefault(lab, h)
+        ticks.append(float(ys.mean()))
+        pos = ys[-1] - 2.0
+        edges.append(ys[-1] - 1.0)
+    for edge in edges[:-1]:
+        ax.axhline(edge, color=GRID, lw=0.8, zorder=0)
+    ax.set_yticks(ticks)
+    ax.set_yticklabels([LEARNER_LABEL[x].replace("persistence", "Persistence") for x in LEARNERS])
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
     nhr = int(s["n_high_risk"].iloc[0])
-    ax.set(xlabel=f"missed high-risk events at K = {K} alerts (of {nhr})", xlim=(0, nhr))
-    ax.legend(frameon=False, loc="lower left", fontsize=6, bbox_to_anchor=(0, 1.0), ncol=1)
-    fig.tight_layout()
+    ax.set(xlabel=f"High-risk events missed at K = {K} alerts (of {nhr})", xlim=(0, nhr), ylim=(edges[-1], 1.0))
+    fig.tight_layout(rect=(0, 0.115, 1, 1))
+    order = [klass[k][0] for k in klass]
+    fig.legend([handles[k] for k in order], order, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0),
+               columnspacing=1.4, handletextpad=0.5)
 
     m = s.set_index(["learner", "method"])["missed_high_risk"]
     _require(bool(m.loc["persistence"].min() == m.min()), "persistence's ranking misses the fewest")
@@ -1061,8 +1114,8 @@ def build_f09_rank_invariance(b: Builder) -> None:
         f"increasing function of the point prediction — here, the point plus one shared conformal quantile — raises "
         f"exactly the point prediction's alerts, so calibrating it cannot change the decision. Empirically, all "
         f"{len(trans)} translation-class arms (split and rule-weighted conformal, one-sided and two-sided, four learners) "
-        f"reproduce their point prediction's alert set exactly in all {len(ta)} budget × level comparisons (hollow "
-        f"markers sit on the solid point markers). Only constructions that re-rank events change the decision: CQR's "
+        f"reproduce their point prediction's alert set exactly in all {len(ta)} budget × level comparisons (their "
+        f"markers line up with the point prediction's). Only constructions that re-rank events change the decision: CQR's "
         f"quantile head (GBM: {m.loc[('gbm', 'E12_cqr_weighted_rule_upper')]:.1f} vs {m.loc[('gbm', 'point')]:.1f} "
         f"missed) and E8's event-specific dispersion (MC-dropout: {m.loc[('mc_dropout', 'E8_bayes_upper')]:.1f} vs "
         f"{m.loc[('mc_dropout', 'point')]:.1f}). Persistence's ranking misses the fewest "
@@ -1225,31 +1278,31 @@ def build_f11_matrix(b: Builder) -> None:
     fams, sides = ["split conformal", "CQR"], ["two", "upper"]
     lo_all = min(mx["naive_lo"].min(), mx["weighted_lo"].min())
     hi_all = max(mx["naive_hi"].max(), mx["weighted_hi"].max(), lvl)
-    fig, axes = plt.subplots(2, 2, figsize=(DOUBLE_COL_IN * 0.8, 3.0), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=(TEXT_IN * 0.8, 3.4), sharex=True, sharey=True)
     for i, f in enumerate(fams):
         for j, s in enumerate(sides):
             ax, r = axes[i, j], _row(mx, family=f, sided=s)
             for k, (arm, colour, mk) in enumerate((("naive", S1, MARK[0]), ("weighted", S2, MARK[1]))):
-                v, lo, hi = r[f"{arm}_coverage"], r[f"{arm}_lo"], r[f"{arm}_hi"]
-                ax.errorbar(v, 1 - k, xerr=[[v - lo], [hi - v]], fmt=mk, color=colour, ms=5, capsize=2.5, lw=1.4)
+                v = r[f"{arm}_coverage"]
+                _interval(ax, v, 1 - k, r[f"{arm}_lo"], r[f"{arm}_hi"], axis="x", colour=colour, marker=mk, ms=6)
+                ax.annotate(f"{v:.3f}", (v, 1 - k), xytext=(0, 6), textcoords="offset points", ha="center",
+                            va="bottom", fontsize=7.5, color=INK2, zorder=4,
+                            bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 0.8})
             _nominal_line(ax, lvl, horizontal=False)
             ax.set_yticks([1, 0])
-            ax.set_yticklabels(["naive", "rule-weighted"] if j == 0 else ["", ""])
-            ax.set_ylim(-0.7, 1.9)
+            ax.set_yticklabels(["Naive", "Rule-weighted"])
+            ax.set_ylim(-0.5, 2.15)
+            ax.tick_params(axis="y", length=0)
             ax.grid(axis="y", visible=False)
             ok = r.verdict == RESTORED
-            ax.text(0.02, 0.97, ("✓ " if ok else "✗ ") + r.verdict, transform=ax.transAxes, va="top", ha="left",
-                    fontsize=7.5, color=GOOD if ok else CRITICAL, fontweight="bold")
-            ax.text(0.02, 0.03, f"source: {r.source}", transform=ax.transAxes, va="bottom", ha="left",
-                    fontsize=6, color=MUTED)
-            if i == 0:
-                ax.set_title("two-sided" if s == "two" else "one-sided (upper bound)")
-            if j == 0:
-                ax.set_ylabel(f, rotation=90, labelpad=2)
-    pad = 0.01
+            _panel_title(ax, f"{'Split conformal' if i == 0 else 'CQR'}, {'two-sided' if s == 'two' else 'one-sided'}")
+            ax.text(0.02, 0.98, ("✓ " if ok else "✗ ") + r.verdict.capitalize(), transform=ax.transAxes, va="top",
+                    ha="left", fontsize=7.5, color=GOOD_TEXT if ok else CRITICAL)
+    pad = 0.008
     axes[1, 0].set_xlim(lo_all - pad, hi_all + pad)
-    fig.supxlabel(f"coverage, official test set (nominal {_lvl(lvl)} dashed)", fontsize=8, color=INK2)
-    fig.tight_layout()
+    for ax in axes[1]:
+        ax.set_xlabel(f"Coverage (nominal {_lvl(lvl)} dashed)")
+    fig.tight_layout(w_pad=1.8, h_pad=1.4)
 
     n_rest = int((mx["verdict"] == RESTORED).sum())
     cq = mx[mx["family"] == "CQR"]
