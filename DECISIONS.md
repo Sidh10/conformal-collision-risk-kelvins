@@ -8364,6 +8364,15 @@ Not affected and not re-run: E0 to E10, the Bayesian baseline, the point predict
 **Recorded by:** Claude Code, at Sidh's instruction (2026-12-26).
 
 
+### 2026-12-26 — E11-LS: three more saved searches needed, and copied (deviation from §G item 2)
+
+**What was missed:** §G item 2 lists configs `00d1cb2d` (2-day) and `347d68f9` (3-day). The threshold analysis (E15c) does not run its 2-day horizon on the base config. It derives one, `02b75edb` (line 2442), and keys its searches by that hash. The new runner refused to start without them.
+
+**What was done:** the three `02b75edb` files were copied from the same older checkout. Their `best_params` and `best_objective_value` equal the `00d1cb2d` files for all three searches, as line 3264 already records for MC dropout. SHA-256: `e6_gbm` `875b5804…`, `e7_sequence` `d9073bfe…`, `e8_mcdropout` `08286d1b…`. No search was run.
+
+**Recorded by:** Claude Code (2026-12-26), before any fit or coverage computation under E11-LS.
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
