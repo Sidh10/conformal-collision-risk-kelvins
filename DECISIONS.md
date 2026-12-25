@@ -8373,6 +8373,20 @@ Not affected and not re-run: E0 to E10, the Bayesian baseline, the point predict
 **Recorded by:** Claude Code (2026-12-26), before any fit or coverage computation under E11-LS.
 
 
+### 2026-12-26 — E11-LS reproduction gate (§G item 3): the original arms reproduce every existing table exactly (facts only)
+
+- **Run:** `kc label-shift --scheme rule`, all eight parts, 03:51–04:12 IST on 2026-12-26, code `87c45f8`, config `00d1cb2d…`, Python 3.13.11, Windows 11. Output `E:/EDI-1/runs/e11ls/rule/`. No search ran.
+- **Compared:** 21 tables from E9–E12, E14 (C0 and C3a), E15, E15b, E15c and E17, cell by cell, by `compare_repro.py` in the run folder. The C3a reference is `E:/EDI-1/runs/e14_c3a/e14c3a_coverage.csv`; the rest are the tables in `reports/tables/`.
+- **Result:** **0 numeric cells differ by more than 0**, 0 text cells differ, 0 rows are missing. A copy with one coverage value moved by a third of an event was flagged, so the comparison can see a change that small.
+- **Not compared:** tables the notebooks derive from these (display tables and figures).
+- **C3a frame:** assembled by the code at `e14-c3a` (`5721a73`), exported to the run folder; only the six chaser covariance columns changed, on 2,167 rows.
+- **Tests:** full suite passes at the same code.
+
+The gate passes, so the new arms may run (§G item 4).
+
+**Recorded by:** Claude Code (2026-12-26), before any E11-LS arm was computed by the pipeline.
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
