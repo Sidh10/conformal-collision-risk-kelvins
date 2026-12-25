@@ -2,7 +2,7 @@
 
 Coverage-valid uncertainty quantification for satellite conjunction risk, using conformal prediction on the ESA Kelvins Collision Avoidance Challenge dataset — explicitly correcting for the dataset's documented test-set selection bias and quantifying sensitivity to known label noise.
 
-**Status:** release v1.0, the version behind the paper. Experiments E0–E12 and E14–E18 are run (E13 skipped at Gate 1), and Gates 1, 2 and 3 are passed: GO on marginal coverage, GO on two-sided weighted-conformal coverage, GO on the label-noise contribution. Assumption A4 is a PARTIAL HOLD. See `DECISIONS.md` for every decision and its rationale.
+**Status:** release v1.1, the version behind the paper. Experiments E0–E12 and E14–E18 are run (E13 skipped at Gate 1), and Gates 1, 2 and 3 are passed: GO on marginal coverage, GO on two-sided weighted-conformal coverage, GO on the label-noise contribution. Assumption A4 is a PARTIAL HOLD. See `DECISIONS.md` for every decision and its rationale.
 
 The evaluation harness is validated: our implementation of the official challenge metric reproduces the published LRP and CRP baseline scores to 4 decimal places (E5).
 
