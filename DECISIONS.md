@@ -8387,6 +8387,87 @@ The gate passes, so the new arms may run (§G item 4).
 **Recorded by:** Claude Code (2026-12-26), before any E11-LS arm was computed by the pipeline.
 
 
+### 2026-12-26 — RESULTS: E11-LS, label-shift weights (facts only; awaiting Sidh's review)
+
+**Status:** facts only. No Gate decision, no manuscript change. **Post hoc**, as disclosed in §B of the amendment: nothing here is confirmatory.
+
+**Run:** `kc label-shift`, 04:13–04:17 IST on 2026-12-26, code `346c356` (pipeline code as at `13fd469`), config `00d1cb2d…`, 3 seeds, after the reproduction gate passed. Tables: `E:/EDI-1/runs/e11ls/label_shift/` (new weights) and `rule_event/` (original weights, event-specific test weight). SHA-256 of the list of table hashes (`SHA256SUMS`): `1c9a16c8ee6f0e369bfb9e36bc90af74677d635eaf5669305576aa29e0ebf2e1`. The same fitted models serve every arm. No search ran, and no method was changed after the run.
+
+**1. Coverage on the official test set (n = 2,167; mean of 3 seeds; Clopper-Pearson CI bounds averaged over seeds).** "Restored" follows R1: the naive CI is wholly below nominal and the weighted one is not. It means "not shown to be below nominal".
+
+| learner | level | interval | naive | original weights | new weights | 95% CI (new) | original verdict | new verdict |
+|---|---|---|---|---|---|---|---|---|
+| persistence | 80% | two-sided | 0.727 | 0.825 | 0.785 | [0.768, 0.803] | restored | restored |
+| persistence | 90% | two-sided | 0.858 | 0.926 | 0.891 | [0.877, 0.903] | restored | restored |
+| persistence | 95% | two-sided | 0.927 | 0.982 | 0.943 | [0.932, 0.952] | restored | restored |
+| persistence | 80% | upper | 0.897 | 0.897 | 0.897 | [0.883, 0.909] | no deficit | no deficit |
+| persistence | 90% | upper | 0.897 | 0.897 | 0.899 | [0.885, 0.911] | no deficit | no deficit |
+| persistence | 95% | upper | 0.913 | 0.921 | 0.956 | [0.946, 0.964] | not restored | restored |
+| GBM | 80% | two-sided | 0.720 | 0.783 | 0.795 | [0.778, 0.812] | not restored | restored |
+| GBM | 90% | two-sided | 0.836 | 0.896 | 0.903 | [0.890, 0.915] | restored | restored |
+| GBM | 95% | two-sided | 0.915 | 0.944 | 0.945 | [0.934, 0.954] | restored | restored |
+| GBM | 80% | upper | 0.821 | 0.759 | 0.809 | [0.792, 0.825] | no deficit | no deficit |
+| GBM | 90% | upper | 0.850 | 0.854 | 0.896 | [0.882, 0.908] | not restored | restored |
+| GBM | 95% | upper | 0.901 | 0.922 | 0.953 | [0.943, 0.961] | not restored | restored |
+| GRU | 80% | two-sided | 0.758 | 0.799 | 0.800 | [0.782, 0.816] | restored | restored |
+| GRU | 90% | two-sided | 0.859 | 0.903 | 0.904 | [0.891, 0.916] | restored | restored |
+| GRU | 95% | two-sided | 0.926 | 0.957 | 0.956 | [0.946, 0.964] | restored | restored |
+| GRU | 80% | upper | 0.821 | 0.763 | 0.804 | [0.787, 0.821] | no deficit | no deficit |
+| GRU | 90% | upper | 0.876 | 0.870 | 0.903 | [0.890, 0.915] | not restored | restored |
+| GRU | 95% | upper | 0.916 | 0.926 | 0.956 | [0.946, 0.964] | not restored | restored |
+| MC dropout | 80% | two-sided | 0.760 | 0.798 | 0.810 | [0.793, 0.827] | restored | restored |
+| MC dropout | 90% | two-sided | 0.853 | 0.896 | 0.903 | [0.890, 0.916] | restored | restored |
+| MC dropout | 95% | two-sided | 0.917 | 0.948 | 0.951 | [0.941, 0.960] | restored | restored |
+| MC dropout | 80% | upper | 0.809 | 0.762 | 0.810 | [0.793, 0.826] | no deficit | no deficit |
+| MC dropout | 90% | upper | 0.870 | 0.866 | 0.907 | [0.894, 0.919] | not restored | restored |
+| MC dropout | 95% | upper | 0.914 | 0.922 | 0.950 | [0.940, 0.959] | not restored | restored |
+| CQR (GBM) | 80% | two-sided | 0.774 | 0.757 | 0.790 | [0.772, 0.807] | not restored | restored |
+| CQR (GBM) | 90% | two-sided | 0.865 | 0.859 | 0.892 | [0.878, 0.905] | not restored | restored |
+| CQR (GBM) | 95% | two-sided | 0.922 | 0.908 | 0.952 | [0.942, 0.961] | not restored | restored |
+| CQR (GBM) | 80% | upper | 0.816 | 0.760 | 0.801 | [0.784, 0.818] | no deficit | no deficit |
+| CQR (GBM) | 90% | upper | 0.863 | 0.849 | 0.898 | [0.885, 0.911] | not restored | restored |
+| CQR (GBM) | 95% | upper | 0.908 | 0.888 | 0.935 | [0.924, 0.945] | not restored | not restored |
+
+- Naive under-covers in 24 of the 30 cells. The new weights restore **23 of 24**; the original weights restored 11 of 24. At nominal 90% it is 9 of 9 against 4 of 9.
+- **Not restored:** the CQR upper bound at 95% (0.935).
+- In 12 of 30 cells the point estimate is still below nominal, by at most 1.5 points.
+- In 3 cells the new weights cover less than naive: the 80% upper bounds of GBM, GRU and CQR, where naive already covers above 80%.
+- **Persistence, two-sided, 90% falls from 0.926 to 0.891**, with a narrower median width (38.1 against 43.4 log-units). Descriptive count (R2): 71 events move from uncovered to covered and 0 the other way.
+- **Mission-cluster bootstrap** (18 missions, two-sided, 4 learners x 3 levels): restored in 12 of 12 cells under both the event-level and the cluster scheme.
+- **Restoration matrix** (GBM, 90%): 4 of 4 cells restored; it was 1 of 4.
+
+**2. The averaged test weight (§A item 4).** Giving the original weights each event's own test weight changes the number of covered events by at most 5 of 2,167 in any arm, level and seed. That error was real but small. Two-sided CQR and split conformal were run; the CQR upper bound was not.
+
+**3. High-risk events are still poorly covered by the narrow methods.** Nominal 90%, 150 high-risk events, E14 labels at s = 1 (anchored arm):
+
+| method | original weights | new weights |
+|---|---|---|
+| persistence, two-sided | 0.967 | 0.967 |
+| GBM, two-sided | 0.467 | 0.498 |
+| CQR, two-sided | 0.200 | 0.342 |
+
+One-sided 90% upper bounds on the same events cover 0.229 (GBM), 0.398 (GRU), 0.376 (MC dropout), 0.216 (CQR) and 0.433 (persistence). The guarantee is marginal and says nothing about this group.
+
+**4. Matched-budget decisions (E15, E15b): unchanged.** All 168 missed-event counts equal the original ones. The split-conformal arms reproduce their point prediction's alerts exactly in all 192 comparisons, with 0 order and 0 tie violations. CQR stays rank-identical to its quantile head. At K = 150, persistence misses 50.0 of 150, CQR 71.3, GRU 101.0, MC dropout 101.7 and GBM 113.0.
+
+**5. Threshold decisions (E15c).**
+- The new bounds are no longer a fixed shift of the point prediction, so the fixed-shift identity P1a does not hold for them (up to 50 events). The operating curves and the best achievable costs are still identical to the point prediction's (P1b, P1c: 0).
+- At the −6 threshold, 2-day horizon, 138 high-risk events: the GBM 90% upper bound misses 99.7 with 123.7 unnecessary alerts (original weights: 122.3 and 35.3).
+- At 90%, uncalibrated persistence is the cheapest arm in 23 of 24 horizon, read-out and cost-ratio cells. The exception is the 2-day, 20:1 self-test read-out, where naive two-sided persistence is cheapest, as before.
+
+**6. Label noise (E14), nominal 90%.** Whole eligible population, C0 and C3a, both label arms: GBM and CQR still lose coverage steadily as s rises (Spearman −1.00 in all 8 curves). Persistence still covers exactly 145 of 150 high-risk events at every s. **Changed:** on high-risk events under C3a, GBM coverage is now nearly flat (range 1.1 points, no trend), where the original weights gave a decline (2.4 to 2.7 points).
+
+**7. Calibration support.** 1,673 calibration events have positive weight and **15 are high-risk**; effective size 1,095.8; Pareto k-hat undiagnosable; no clipping; no empty prediction set in any arm of E11 or E12. The CIs above hold the calibration set fixed, so they do not show how much 15 events could move a result.
+
+**8. Within-class checks (R6), eligible training pool against test.** High class (66 against 150): KS p = 0.35 (label), 0.85 (`risk_last`), 0.13 (time to TCA); mission chi-square p = 0.16, total variation 0.23. Low class (8,227 against 2,017): p = 1.00, 0.42, 0.19 and 0.78. None contradicts assumption D1. With 66 and 150 events the high-class checks are weak.
+
+**Independent check:** the E11 values for persistence and GBM equal those from the separate exploratory script of §B, which does not use this code.
+
+**Needs a decision from Sidh:** Gate 2 (its scope was two-sided coverage under the original weights), a re-reading of Gate 3 in light of item 6, and whether the manuscript is revised on this basis.
+
+**Recorded by:** Claude Code (2026-12-26).
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
