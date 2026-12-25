@@ -348,6 +348,35 @@ def robustness(
     typer.echo("[phase5] E17 report rendered. The checkpoint review is Sidh's (CLAUDE.md §13).")
 
 
+@app.command("label-shift")
+def label_shift(
+    out_dir: Path = typer.Option(..., "--out-dir", help="Run folder, outside the repository."),
+    scheme: str = typer.Option("rule", "--scheme", help="rule | label_shift | rule_event"),
+    part: str = typer.Option("", "--part", help="e11 | e12 | e14c0 | e14c3a | e15 | e15b | e15c | e17"),
+    warm: str = typer.Option("", "--warm", help="'<horizon>:<seed>': only fit that horizon and seed into the cache."),
+    config: Path | None = typer.Option(None, "--config", help="Path to a config YAML."),
+) -> None:
+    """E11-LS (DECISIONS.md, 2026-12-26): one experiment under one weight scheme.
+
+    ``rule`` recomputes the original arms and is the reproduction gate; the new schemes may
+    run only after it passes. No search runs and nothing is written inside the repository.
+    """
+    from .models import label_shift_runner as lsr
+
+    cfg = load_config(config)
+    out = lsr.check_out_dir(out_dir)
+    if warm:
+        lsr.require_search_caches(cfg)
+        horizon, seed = warm.split(":")
+        lsr.warm_fits(cfg, out / "fits", float(horizon), int(seed))
+        typer.echo(f"[label-shift] fits cached for {warm}")
+        return
+    if scheme not in lsr.SCHEMES or part not in lsr.PARTS_BY_SCHEME.get(scheme, ()):
+        raise typer.BadParameter(f"unknown scheme/part: {scheme}/{part}")
+    facts = lsr.run_part(cfg, scheme=scheme, part=part, out_dir=out)
+    typer.echo(f"[label-shift] {scheme}/{part}: {len(facts['tables'])} tables in {facts['seconds']} s")
+
+
 @app.command()
 def manuscript(
     config: Path | None = typer.Option(None, "--config", help="Path to a config YAML."),

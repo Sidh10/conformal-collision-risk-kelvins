@@ -100,6 +100,18 @@ def horizon_config(cfg: Config, horizon_days: float) -> Config:
     return validate(raw)
 
 
+def self_test_selection_weights(cfg: Config, data) -> np.ndarray:
+    """§4 secondary / §9: shift-aware selection weights, built exactly as the calibration weights are."""
+    selft = data.subsets["self_test"]
+    return rule_derived_weights(
+        selft["recency_ok"], selft["risk_last"],
+        test_high_risk_prevalence=data.test_high_risk_prevalence,
+        train_high_risk_prevalence=data.train_high_risk_prevalence,
+        high_risk_threshold=cfg.high_risk_threshold,
+        recency_epsilon=0.0,
+    ).w
+
+
 def threshold_arms(data, weights, preds: dict, heads: dict, level: float, supported_test: np.ndarray,
                    *, exclude_persistence_one_sided: bool):
     """Every pre-registered arm's decision score on the self-test and official-test splits (§1).
@@ -348,15 +360,7 @@ def run_threshold_analysis(cfg: Config, *, seeds=None, percentiles=None, n_boot:
         data = prepare_conformal_data(hc, events)
         datas[h] = data
         weights_by_h[h] = build_weights(hc, data)
-        selft = data.subsets["self_test"]
-        # §4 secondary / §9: shift-aware selection weights, built exactly as the calibration weights are.
-        w_self_by_h[h] = rule_derived_weights(
-            selft["recency_ok"], selft["risk_last"],
-            test_high_risk_prevalence=data.test_high_risk_prevalence,
-            train_high_risk_prevalence=data.train_high_risk_prevalence,
-            high_risk_threshold=hc.high_risk_threshold,
-            recency_epsilon=0.0,
-        ).w
+        w_self_by_h[h] = self_test_selection_weights(hc, data)
         timings[f"h{h:g}_assemble_s"] = round(time.time() - th, 1)
 
     # --- event populations (amendment item 1) ---
