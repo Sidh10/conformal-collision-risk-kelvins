@@ -8468,6 +8468,19 @@ One-sided 90% upper bounds on the same events cover 0.229 (GBM), 0.398 (GRU), 0.
 **Recorded by:** Claude Code (2026-12-26).
 
 
+### 2026-12-26 — CORRECTION to the E11-LS results entry: the independent check matches in all but one event
+
+**Corrects:** the line "Independent check: the E11 values for persistence and GBM equal those from the separate exploratory script". That was written before every cell was compared, and it is not exactly true.
+
+**What the comparison shows:** 24 distinct cells (persistence 6; GBM 18, being 3 seeds x 2 interval types x 3 levels), to the script's 4 printed decimals. **23 agree. One differs by one event:** GBM, seed 43, 95% upper bound, 2,053 covered events here against 2,052 in the script.
+
+**Why:** the script tested membership of the exact prediction set. The reported method (S4, S5) uses the interval that encloses that set, so it can only cover the same events or more. The one event is low-risk (label −6.2903) and lies between the two class-specific edges (−6.3005 and −5.6269). Recomputing both versions for this cell gives 2,052 and 2,053.
+
+**Effect on the results:** none. No table, number or verdict in the entry changes. The two calculations share the data loading, the fitted models and the weighted-quantile function, so the check covers the weights and the set construction, not those parts.
+
+**Recorded by:** Claude Code (2026-12-26).
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
