@@ -1,7 +1,7 @@
 {
   "command": "kc manuscript-label-shift",
   "config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
-  "builder_git_commit": "afe5be878a8431710ed8c1766cc4729e7f6329cd",
+  "builder_git_commit": "430317c7fab4694b989ea19608852ad79f29c3d1",
   "builder_tree_clean": true,
   "source_sha256": {
     "F04_gate2_headline": {

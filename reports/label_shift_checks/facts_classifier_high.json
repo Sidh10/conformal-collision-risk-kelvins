@@ -1,0 +1,8 @@
+{
+  "part": "classifier_high",
+  "config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
+  "seconds": 192.3,
+  "tables": {
+    "e11ls2_classifier_high.csv": "cdd95b62d5c2ad37d74764ae1d91b4472caf83a5aac1b1a44faab7b8365f1a89"
+  }
+}

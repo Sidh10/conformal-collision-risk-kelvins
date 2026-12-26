@@ -1,0 +1,15 @@
+{
+  "part": "cells",
+  "config_hash": "00d1cb2ddd3bf10c415095aebaf67dcb863eb2a5dc4dc930744dad51566b67f5",
+  "seconds": 34.6,
+  "tables": {
+    "e11ls2_gate.csv": "5facaefee77ed0a9f569a466e2d68e0be583c0759e8f5f795d17bc0e139a9b58",
+    "e11ls2_cells_per_seed.csv": "64668cd71e96fb74ed2885a99508eabc27aa8667ceae5c096e329ce82890b428",
+    "e11ls2_cells.csv": "991ec44a51801be5d96ddf03d36281f9c2fc4f05bada04ace73937e9e7ff1b78",
+    "e11ls2_leave_one_out.csv": "923805d221f70444c7c1350bebe22a0146fad159a4ff7981ef5c9b5d7bf85244",
+    "e11ls2_leave_one_out_range.csv": "f90d2349e5d966a8128adf5612243a528ae2c635b7f69e69223820d2b0a5258a",
+    "e11ls2_residual_ks.csv": "df4bafd7cf5caff8edff2334885edb5c759beb928d4d24c93a25fd69d62cc5ce",
+    "e11ls2_mission_counts.csv": "9852a2766bbe7ebe4c0d609cf88b87831d63870f57662b14bafe2c9e25ad9b66",
+    "e11ls2_meta.csv": "39fac99aa2b39b46494eed23a50e18bcdf477ddec110e88bd4a215f68a30cb36"
+  }
+}
