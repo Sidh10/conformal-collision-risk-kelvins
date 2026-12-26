@@ -22,8 +22,6 @@ import pandas as pd
 
 from .config import Config
 from .manuscript import (
-    CRITICAL,
-    GOOD_TEXT,
     GRID,
     INK2,
     LEARNER_LABEL,
@@ -246,9 +244,6 @@ def f11(b: Figures) -> None:
             ax.tick_params(axis="y", length=0)
             ax.grid(axis="y", visible=False)
             _panel_title(ax, f"{'Split conformal' if i == 0 else 'CQR'}, {'two-sided' if s == 'two' else 'one-sided'}")
-            ok = r.verdict == RESTORED
-            ax.text(0.02, 0.98, ("✓ " if ok else "✗ ") + r.verdict.capitalize(), transform=ax.transAxes, va="top",
-                    ha="left", fontsize=7.5, color=GOOD_TEXT if ok else CRITICAL)
     axes[1, 0].set_xlim(mx["naive_lo"].min() - 0.008, mx["weighted_hi"].max() + 0.008)
     for ax in axes[1]:
         ax.set_xlabel(f"Coverage (nominal {_lvl(b.prim)} dashed)")
