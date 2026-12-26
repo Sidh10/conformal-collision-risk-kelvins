@@ -1,0 +1,109 @@
+,method,learner,nominal,budget,K,reference,max_abs_alert_difference
+0,E10_naive_upper,persistence,0.9,prevalence_matched,150,own point prediction,0.0
+1,E11_weighted_label_shift_upper,persistence,0.9,prevalence_matched,150,own point prediction,0.0
+2,E10_naive_upper,gbm,0.9,prevalence_matched,150,own point prediction,0.0
+3,E11_weighted_label_shift_upper,gbm,0.9,prevalence_matched,150,own point prediction,0.0
+4,E10_naive_upper,gru,0.9,prevalence_matched,150,own point prediction,0.0
+5,E11_weighted_label_shift_upper,gru,0.9,prevalence_matched,150,own point prediction,0.0
+6,E10_naive_upper,mc_dropout,0.9,prevalence_matched,150,own point prediction,0.0
+7,E11_weighted_label_shift_upper,mc_dropout,0.9,prevalence_matched,150,own point prediction,0.0
+8,E12_cqr_weighted_label_shift_upper,gbm,0.9,prevalence_matched,150,GBM upper quantile head,0.0
+9,E10_naive_upper,persistence,0.9,frac_0.05,108,own point prediction,0.0
+10,E11_weighted_label_shift_upper,persistence,0.9,frac_0.05,108,own point prediction,0.0
+11,E10_naive_upper,gbm,0.9,frac_0.05,108,own point prediction,0.0
+12,E11_weighted_label_shift_upper,gbm,0.9,frac_0.05,108,own point prediction,0.0
+13,E10_naive_upper,gru,0.9,frac_0.05,108,own point prediction,0.0
+14,E11_weighted_label_shift_upper,gru,0.9,frac_0.05,108,own point prediction,0.0
+15,E10_naive_upper,mc_dropout,0.9,frac_0.05,108,own point prediction,0.0
+16,E11_weighted_label_shift_upper,mc_dropout,0.9,frac_0.05,108,own point prediction,0.0
+17,E12_cqr_weighted_label_shift_upper,gbm,0.9,frac_0.05,108,GBM upper quantile head,0.0
+18,E10_naive_upper,persistence,0.9,frac_0.1,217,own point prediction,0.0
+19,E11_weighted_label_shift_upper,persistence,0.9,frac_0.1,217,own point prediction,0.0
+20,E10_naive_upper,gbm,0.9,frac_0.1,217,own point prediction,0.0
+21,E11_weighted_label_shift_upper,gbm,0.9,frac_0.1,217,own point prediction,0.0
+22,E10_naive_upper,gru,0.9,frac_0.1,217,own point prediction,0.0
+23,E11_weighted_label_shift_upper,gru,0.9,frac_0.1,217,own point prediction,0.0
+24,E10_naive_upper,mc_dropout,0.9,frac_0.1,217,own point prediction,0.0
+25,E11_weighted_label_shift_upper,mc_dropout,0.9,frac_0.1,217,own point prediction,0.0
+26,E12_cqr_weighted_label_shift_upper,gbm,0.9,frac_0.1,217,GBM upper quantile head,0.0
+27,E10_naive_upper,persistence,0.9,frac_0.2,433,own point prediction,0.0
+28,E11_weighted_label_shift_upper,persistence,0.9,frac_0.2,433,own point prediction,0.0
+29,E10_naive_upper,gbm,0.9,frac_0.2,433,own point prediction,0.0
+30,E11_weighted_label_shift_upper,gbm,0.9,frac_0.2,433,own point prediction,0.0
+31,E10_naive_upper,gru,0.9,frac_0.2,433,own point prediction,0.0
+32,E11_weighted_label_shift_upper,gru,0.9,frac_0.2,433,own point prediction,0.0
+33,E10_naive_upper,mc_dropout,0.9,frac_0.2,433,own point prediction,0.0
+34,E11_weighted_label_shift_upper,mc_dropout,0.9,frac_0.2,433,own point prediction,0.0
+35,E12_cqr_weighted_label_shift_upper,gbm,0.9,frac_0.2,433,GBM upper quantile head,0.0
+36,E10_naive_upper,persistence,0.8,prevalence_matched,150,own point prediction,0.0
+37,E11_weighted_label_shift_upper,persistence,0.8,prevalence_matched,150,own point prediction,0.0
+38,E10_naive_upper,gbm,0.8,prevalence_matched,150,own point prediction,0.0
+39,E11_weighted_label_shift_upper,gbm,0.8,prevalence_matched,150,own point prediction,0.0
+40,E10_naive_upper,gru,0.8,prevalence_matched,150,own point prediction,0.0
+41,E11_weighted_label_shift_upper,gru,0.8,prevalence_matched,150,own point prediction,0.0
+42,E10_naive_upper,mc_dropout,0.8,prevalence_matched,150,own point prediction,0.0
+43,E11_weighted_label_shift_upper,mc_dropout,0.8,prevalence_matched,150,own point prediction,0.0
+44,E12_cqr_weighted_label_shift_upper,gbm,0.8,prevalence_matched,150,GBM upper quantile head,0.0
+45,E10_naive_upper,persistence,0.8,frac_0.05,108,own point prediction,0.0
+46,E11_weighted_label_shift_upper,persistence,0.8,frac_0.05,108,own point prediction,0.0
+47,E10_naive_upper,gbm,0.8,frac_0.05,108,own point prediction,0.0
+48,E11_weighted_label_shift_upper,gbm,0.8,frac_0.05,108,own point prediction,0.0
+49,E10_naive_upper,gru,0.8,frac_0.05,108,own point prediction,0.0
+50,E11_weighted_label_shift_upper,gru,0.8,frac_0.05,108,own point prediction,0.0
+51,E10_naive_upper,mc_dropout,0.8,frac_0.05,108,own point prediction,0.0
+52,E11_weighted_label_shift_upper,mc_dropout,0.8,frac_0.05,108,own point prediction,0.0
+53,E12_cqr_weighted_label_shift_upper,gbm,0.8,frac_0.05,108,GBM upper quantile head,0.0
+54,E10_naive_upper,persistence,0.8,frac_0.1,217,own point prediction,0.0
+55,E11_weighted_label_shift_upper,persistence,0.8,frac_0.1,217,own point prediction,0.0
+56,E10_naive_upper,gbm,0.8,frac_0.1,217,own point prediction,0.0
+57,E11_weighted_label_shift_upper,gbm,0.8,frac_0.1,217,own point prediction,0.0
+58,E10_naive_upper,gru,0.8,frac_0.1,217,own point prediction,0.0
+59,E11_weighted_label_shift_upper,gru,0.8,frac_0.1,217,own point prediction,0.0
+60,E10_naive_upper,mc_dropout,0.8,frac_0.1,217,own point prediction,0.0
+61,E11_weighted_label_shift_upper,mc_dropout,0.8,frac_0.1,217,own point prediction,0.0
+62,E12_cqr_weighted_label_shift_upper,gbm,0.8,frac_0.1,217,GBM upper quantile head,0.0
+63,E10_naive_upper,persistence,0.8,frac_0.2,433,own point prediction,0.0
+64,E11_weighted_label_shift_upper,persistence,0.8,frac_0.2,433,own point prediction,0.0
+65,E10_naive_upper,gbm,0.8,frac_0.2,433,own point prediction,0.0
+66,E11_weighted_label_shift_upper,gbm,0.8,frac_0.2,433,own point prediction,0.0
+67,E10_naive_upper,gru,0.8,frac_0.2,433,own point prediction,0.0
+68,E11_weighted_label_shift_upper,gru,0.8,frac_0.2,433,own point prediction,0.0
+69,E10_naive_upper,mc_dropout,0.8,frac_0.2,433,own point prediction,0.0
+70,E11_weighted_label_shift_upper,mc_dropout,0.8,frac_0.2,433,own point prediction,0.0
+71,E12_cqr_weighted_label_shift_upper,gbm,0.8,frac_0.2,433,GBM upper quantile head,0.0
+72,E10_naive_upper,persistence,0.95,prevalence_matched,150,own point prediction,0.0
+73,E11_weighted_label_shift_upper,persistence,0.95,prevalence_matched,150,own point prediction,0.0
+74,E10_naive_upper,gbm,0.95,prevalence_matched,150,own point prediction,0.0
+75,E11_weighted_label_shift_upper,gbm,0.95,prevalence_matched,150,own point prediction,0.0
+76,E10_naive_upper,gru,0.95,prevalence_matched,150,own point prediction,0.0
+77,E11_weighted_label_shift_upper,gru,0.95,prevalence_matched,150,own point prediction,0.0
+78,E10_naive_upper,mc_dropout,0.95,prevalence_matched,150,own point prediction,0.0
+79,E11_weighted_label_shift_upper,mc_dropout,0.95,prevalence_matched,150,own point prediction,0.0
+80,E12_cqr_weighted_label_shift_upper,gbm,0.95,prevalence_matched,150,GBM upper quantile head,0.0
+81,E10_naive_upper,persistence,0.95,frac_0.05,108,own point prediction,0.0
+82,E11_weighted_label_shift_upper,persistence,0.95,frac_0.05,108,own point prediction,0.0
+83,E10_naive_upper,gbm,0.95,frac_0.05,108,own point prediction,0.0
+84,E11_weighted_label_shift_upper,gbm,0.95,frac_0.05,108,own point prediction,0.0
+85,E10_naive_upper,gru,0.95,frac_0.05,108,own point prediction,0.0
+86,E11_weighted_label_shift_upper,gru,0.95,frac_0.05,108,own point prediction,0.0
+87,E10_naive_upper,mc_dropout,0.95,frac_0.05,108,own point prediction,0.0
+88,E11_weighted_label_shift_upper,mc_dropout,0.95,frac_0.05,108,own point prediction,0.0
+89,E12_cqr_weighted_label_shift_upper,gbm,0.95,frac_0.05,108,GBM upper quantile head,0.0
+90,E10_naive_upper,persistence,0.95,frac_0.1,217,own point prediction,0.0
+91,E11_weighted_label_shift_upper,persistence,0.95,frac_0.1,217,own point prediction,0.0
+92,E10_naive_upper,gbm,0.95,frac_0.1,217,own point prediction,0.0
+93,E11_weighted_label_shift_upper,gbm,0.95,frac_0.1,217,own point prediction,0.0
+94,E10_naive_upper,gru,0.95,frac_0.1,217,own point prediction,0.0
+95,E11_weighted_label_shift_upper,gru,0.95,frac_0.1,217,own point prediction,0.0
+96,E10_naive_upper,mc_dropout,0.95,frac_0.1,217,own point prediction,0.0
+97,E11_weighted_label_shift_upper,mc_dropout,0.95,frac_0.1,217,own point prediction,0.0
+98,E12_cqr_weighted_label_shift_upper,gbm,0.95,frac_0.1,217,GBM upper quantile head,0.0
+99,E10_naive_upper,persistence,0.95,frac_0.2,433,own point prediction,0.0
+100,E11_weighted_label_shift_upper,persistence,0.95,frac_0.2,433,own point prediction,0.0
+101,E10_naive_upper,gbm,0.95,frac_0.2,433,own point prediction,0.0
+102,E11_weighted_label_shift_upper,gbm,0.95,frac_0.2,433,own point prediction,0.0
+103,E10_naive_upper,gru,0.95,frac_0.2,433,own point prediction,0.0
+104,E11_weighted_label_shift_upper,gru,0.95,frac_0.2,433,own point prediction,0.0
+105,E10_naive_upper,mc_dropout,0.95,frac_0.2,433,own point prediction,0.0
+106,E11_weighted_label_shift_upper,mc_dropout,0.95,frac_0.2,433,own point prediction,0.0
+107,E12_cqr_weighted_label_shift_upper,gbm,0.95,frac_0.2,433,GBM upper quantile head,0.0

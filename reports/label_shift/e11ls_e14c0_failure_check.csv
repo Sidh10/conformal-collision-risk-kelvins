@@ -1,0 +1,4 @@
+,criterion,threshold,observed,fires
+0,too_small,frac >= 0.8 AND n_high_risk >= 100,"frac = 1.0000, n_high_risk = 150",False
+1,unrepresentative,KS p < 0.05 AND prevalence gap > 1.5 pp,"KS p = 1, prevalence gap = 0.000 pp",False
+2,E14_FAILURE_CRITERION_MET,either of the above,n_eligible = 2167 / 2167,False

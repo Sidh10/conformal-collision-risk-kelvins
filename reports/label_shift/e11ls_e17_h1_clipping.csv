@@ -1,0 +1,7 @@
+,check,weights,khat,khat_band,khat_trigger,clipping_triggered,bound,clipped_fraction,bias_delta,n_effective,n_calibration
+0,clipping_cap,label_shift,,undiagnosable (tail too short),0.7,False,inf,0.0,0.0,1095.819054597722,2391
+1,clipping_cap,label_shift,,undiagnosable (tail too short),0.5,False,inf,0.0,0.0,1095.819054597722,2391
+2,clipping_cap,label_shift,,undiagnosable (tail too short),0.3,False,inf,0.0,0.0,1095.819054597722,2391
+3,clipping_cap,classifier,0.17054764456117266,stable (k<0.5),0.7,False,inf,0.0,0.0,1492.9452078323623,2391
+4,clipping_cap,classifier,0.17054764456117266,stable (k<0.5),0.5,False,inf,0.0,0.0,1492.9452078323623,2391
+5,clipping_cap,classifier,0.17054764456117266,stable (k<0.5),0.3,False,inf,0.0,0.0,1492.9452078323623,2391

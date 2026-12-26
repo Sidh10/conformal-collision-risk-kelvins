@@ -1,0 +1,5 @@
+,horizon_days,method,learner,sided,reason
+0,2.0,E10_naive_upper,persistence,upper,"persistence's one-sided bound is degenerate: 65.9% of its signed calibration scores are exactly zero, so its 80th and 90th score percentiles coincide (Gate 2); excluded with disclosure, as everywhere else in the project"
+1,2.0,E11_weighted_label_shift_upper,persistence,upper,"persistence's one-sided bound is degenerate: 65.9% of its signed calibration scores are exactly zero, so its 80th and 90th score percentiles coincide (Gate 2); excluded with disclosure, as everywhere else in the project"
+2,3.0,E10_naive_upper,persistence,upper,"persistence's one-sided bound is degenerate: 65.9% of its signed calibration scores are exactly zero, so its 80th and 90th score percentiles coincide (Gate 2); excluded with disclosure, as everywhere else in the project"
+3,3.0,E11_weighted_label_shift_upper,persistence,upper,"persistence's one-sided bound is degenerate: 65.9% of its signed calibration scores are exactly zero, so its 80th and 90th score percentiles coincide (Gate 2); excluded with disclosure, as everywhere else in the project"

@@ -1,0 +1,2 @@
+,high,low,n_test,n_test_high,n_pool,n_pool_high,n_calibration,n_positive,n_high_positive,n_effective,khat,khat_band,clipped,max_over_min_positive_weight,asmd_risk_last
+0,8.697612954650333,0.9382469363064395,2167,150,8293,66,2391,1673,15,1095.819054597722,,undiagnosable (tail too short),False,9.270068057871727,0.16516122972159564

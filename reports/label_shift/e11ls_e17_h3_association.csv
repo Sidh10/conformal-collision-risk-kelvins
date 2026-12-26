@@ -1,0 +1,6 @@
+,manifestation,level,n_members,diagnostic_mean_in,diagnostic_mean_out,high_risk_share_in,high_risk_share_out,point_biserial_r,description,level_declared
+0,M1,event,217.0,13.414014020606546,-1.5521752200736487,0.5345622119815668,0.017435897435897435,0.6988595862786886,point-prediction collapse (E6/E7),event
+1,M2,event,212.0,1.8622348750417015,-0.2612247724710159,0.3584905660377358,0.037851662404092073,0.09813339990232871,conditional-coverage collapse (E14),event
+2,M3,event,149.0,12.449823139001868,-0.9766720933514735,1.0,0.0004955401387512388,0.5285035379208016,matched-budget ranking collapse (E15),event
+3,M4,instrument,,,,,,,grid-instrument distortion (E15 expanded),instrument
+4,M5,instrument,,,,,,,"asymmetric, partial grid fix (E15 extended grid)",instrument

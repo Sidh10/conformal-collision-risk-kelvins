@@ -2,7 +2,7 @@
 
 Coverage-valid uncertainty quantification for satellite conjunction risk, using conformal prediction on the ESA Kelvins Collision Avoidance Challenge dataset — explicitly correcting for the dataset's documented test-set selection bias and quantifying sensitivity to known label noise.
 
-**Status:** release v1.1, the version behind the paper. Experiments E0–E12 and E14–E18 are run (E13 skipped at Gate 1), and Gates 1, 2 and 3 are passed: GO on marginal coverage, GO on two-sided weighted-conformal coverage, GO on the label-noise contribution. Assumption A4 is a PARTIAL HOLD. See `DECISIONS.md` for every decision and its rationale.
+**Status:** release v1.2, the version behind the paper. It adds label-shift weights (E11-LS, post hoc), which replace the pre-registered covariate-shift weights as the reported correction; Gate 2 was decided again on 2026-12-26, for two-sided and one-sided intervals. Experiments E0–E12 and E14–E18 are run (E13 skipped at Gate 1), and Gates 1, 2 and 3 are passed: GO on marginal coverage, GO on weighted-conformal coverage, GO on the label-noise contribution. Assumption A4 is a PARTIAL HOLD. See `DECISIONS.md` for every decision and its rationale.
 
 The evaluation harness is validated: our implementation of the official challenge metric reproduces the published LRP and CRP baseline scores to 4 decimal places (E5).
 
@@ -28,6 +28,8 @@ kc labelnoise      # E14: label-noise sensitivity -> the Gate 3 input
 kc decision        # E15: decision cost at matched alert budgets (slow; refits all learners)
                    #   --only rank-audit: Proposition 1 classification; --only threshold [--smoke]: expanded analysis
 kc robustness      # E17: robustness and gap closure (--from-tables re-renders without recomputing)
+kc label-shift     # E11-LS: weighted results again under label-shift weights
+kc manuscript-label-shift # the five paper figures drawn from the E11-LS tables
 kc manuscript      # E18: builds the manuscript figures and tables from reports/tables
 kc pc-validate     # independent check of the Pc engine, one pre-registered step at a time
 kc labelnoise-convention # E14 re-run under covariance convention C3a
@@ -94,6 +96,7 @@ _Updated at every gate. See `DECISIONS.md` for the authoritative log._
 
 - `reports/tables/`: the tables every experiment produced, which the paper's numbers are read from.
 - `reports/manuscript_tables/`: the paper's tables, built from them by `kc manuscript`.
+- `reports/label_shift/`: the re-run of every weighted result under the label-shift weights (E11-LS), with the hashes behind the five paper figures drawn from it.
 - `reports/e14_c3a/`: the E14 re-run under convention C3a, beside its C0 control.
 - `reports/hashes/` and `reports/manuscript_manifest.json`: SHA-256 records the tables can be checked against.
 

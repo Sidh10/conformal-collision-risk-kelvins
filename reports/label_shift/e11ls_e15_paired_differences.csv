@@ -1,0 +1,19 @@
+,method,learner,vs,vs_method,vs_learner,nominal,budget,diff_missed_high_risk,diff_lo,diff_hi,n_seeds,diff_missed_high_risk_sd_across_seeds
+0,E10_naive_upper,persistence,own point prediction,point,persistence,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+1,E10_naive_upper,persistence,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,-51.333333333333336,-69.66666666666667,-33.666666666666664,3,3.0550504633038926
+2,E10_naive_upper,gbm,own point prediction,point,gbm,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+3,E10_naive_upper,gbm,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,11.666666666666666,1.6666666666666667,22.341666666666622,3,3.214550253664318
+4,E10_naive_upper,gru,own point prediction,point,gru,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+5,E10_naive_upper,gru,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,-0.3333333333333333,-9.333333333333334,8.34166666666662,3,2.8867513459481287
+6,E10_naive_upper,mc_dropout,own point prediction,point,mc_dropout,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+7,E10_naive_upper,mc_dropout,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,0.3333333333333333,0.0,1.0,3,0.5773502691896258
+8,E11_weighted_label_shift_upper,persistence,own point prediction,point,persistence,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+9,E11_weighted_label_shift_upper,persistence,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,-51.333333333333336,-69.66666666666667,-33.666666666666664,3,3.0550504633038926
+10,E11_weighted_label_shift_upper,gbm,own point prediction,point,gbm,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+11,E11_weighted_label_shift_upper,gbm,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,11.666666666666666,1.6666666666666667,22.341666666666622,3,3.214550253664318
+12,E11_weighted_label_shift_upper,gru,own point prediction,point,gru,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+13,E11_weighted_label_shift_upper,gru,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,-0.3333333333333333,-9.333333333333334,8.34166666666662,3,2.8867513459481287
+14,E11_weighted_label_shift_upper,mc_dropout,own point prediction,point,mc_dropout,0.9,prevalence_matched,0.0,0.0,0.0,3,0.0
+15,E11_weighted_label_shift_upper,mc_dropout,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,0.3333333333333333,0.0,1.0,3,0.5773502691896258
+16,E12_cqr_weighted_label_shift_upper,gbm,own point prediction,point,gbm,0.9,prevalence_matched,-41.666666666666664,-56.0,-27.333333333333332,3,0.5773502691896247
+17,E12_cqr_weighted_label_shift_upper,gbm,E8 Bayesian bound,E8_bayes_upper,mc_dropout,0.9,prevalence_matched,-30.0,-43.666666666666664,-17.65000000000009,3,2.6457513110645907

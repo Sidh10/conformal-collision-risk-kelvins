@@ -1,0 +1,7 @@
+,experiment,current_hash,reference_hash,status,best_params_equal,objective_equal,horizon_days
+0,e6_gbm,02b75edb72df68aa,00d1cb2ddd3bf10c,compared,True,True,2.0
+1,e7_sequence,02b75edb72df68aa,00d1cb2ddd3bf10c,compared,True,True,2.0
+2,e8_mcdropout,02b75edb72df68aa,00d1cb2ddd3bf10c,compared,True,True,2.0
+3,e6_gbm,347d68f98a3fbedd,,no earlier cache at this cutoff,,,3.0
+4,e7_sequence,347d68f98a3fbedd,,no earlier cache at this cutoff,,,3.0
+5,e8_mcdropout,347d68f98a3fbedd,,no earlier cache at this cutoff,,,3.0
