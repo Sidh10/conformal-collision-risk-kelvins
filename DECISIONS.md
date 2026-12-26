@@ -8499,6 +8499,147 @@ One-sided 90% upper bounds on the same events cover 0.229 (GBM), 0.398 (GRU), 0.
 **Decided by:** Sidh. **Recorded by:** Claude Code (2026-12-26).
 
 
+### 2026-12-26 — PROPOSED AMENDMENT: E11-LS2, checks of the label-shift correction and class-by-class calibration (awaiting Sidh's approval)
+
+**Status:** PROPOSED, drafted by Claude Code at Sidh's instruction ("do it", in answer to the five-item plan made after a second outside referee report on paper v5). **No code exists for it and none of its official-test analyses has been run.** It takes effect only when Sidh approves it, in an entry below this one.
+
+**Everything here is post hoc and exploratory.** The official-test results of the original weights and of E11-LS are known. Nothing below is confirmatory, and no result here can turn E11-LS into a confirmed result. That needs data that did not influence the method.
+
+#### A. What was seen before this was written
+
+- All E11-LS results (entry of 2026-12-26), including high-risk coverage of 0.498 (GBM) and 0.342 (CQR) two-sided, and 0.216 to 0.433 one-sided, at nominal 90%. Item 5 below was chosen because of these numbers.
+- **Training-pool counts**, read today: eligible events (high-risk) are 3,973 (28) fit, 996 (14) validation, 1,673 (15) calibration, 1,651 (9) self-test.
+- **Arithmetic on published numbers.** The class-share estimate of item 2c, worked by hand from the table in E11-LS §B, is about 0.074 against the true 0.0692. The count-based weight ratio of item 2d is about 13.6 (high-risk candidate) and 12.2 (low-risk candidate), against 9.3 in E11-LS. Coverage under either has not been computed.
+- **Source text.** Uriot et al. (arXiv:2008.03069v2), section 4.5: the data was "randomly split into training and testing, only taking the risk value into account and not the mission type". The same section says high-risk events are unevenly spread over missions. Section 4.2 says the two sets "were not randomly sampled" from the database and gives the 150 and 66 counts.
+
+#### B. Item 1: proofs (no data)
+
+A new appendix states and proves, for a continuous target with two classes split at -6:
+
+- **T1, independent draws.** Calibration events are drawn independently from the eligible population and the test event from one with the same law within each class. With true class shares, the set using candidate weights w_H, w_L covers with probability at least 1 - alpha.
+- **T2, random split with fixed counts.** Calibration is a uniformly random subset of the N_H + N_L eligible events left after fitting, and the test event has class shares fixed by the design. The same guarantee holds with weights pi_test / (N_H - k_H + 1) and (1 - pi_test) / (N_L - k_L + 1), where k counts the class in calibration plus the candidate. This matches how the splits were drawn (one unstratified permutation) and needs no population share.
+- **T3, class by class.** Calibrating each class on its own events covers each class with probability at least 1 - alpha. It needs exchangeability within class and no class share.
+- **T4, imperfect assumption.** If the test law within class k differs from the pool law by total variation d_k, coverage under T1 to T3 falls by at most the sum of pi_k d_k (marginal), or by d_k (class k).
+- **Corollaries.** The interval hull contains the kept set, so it keeps the guarantee. One-sided bounds and CQR are the same result with another score.
+
+If any proof fails, the claim is removed from the paper, not weakened in wording only. T2 and T3 were checked by exact enumeration on small made-up cases; a larger simulated check comes before any run.
+
+#### C. Items 2, 3 and 5: rules fixed before the run
+
+Common to all: 2-day horizon, saved fits only (no new fit or search), seeds 42 to 44, the four learners and CQR, two-sided and upper, 80/90/95%, all 2,167 official-test events, reported labels. Persistence's upper bound stays outside every one-sided claim.
+
+**Item 2, how much rests on 15 events and on the class shares**
+
+- **2a. Leave one out.** Drop each of the 15 high-risk calibration events in turn. Report the range of both thresholds and of coverage in every cell.
+- **2b. Redraw the calibration set.** Pool calibration and self-test events (neither was used for fitting), redraw 2,391 of them 1,000 times (`default_rng(42)`), and resample the test events with replacement in each draw. Report the 2.5 to 97.5 percentile range of coverage with and without the test resampling. These are stability ranges conditional on the 24 high-risk events in that pool, not confidence intervals with a guarantee.
+- **2c. Class share.** Repeat with pi_test set to 0.5, 0.75, 1.25, 1.5 and 2 times 0.0692, and with one estimate that uses no test label: the share of test events with latest risk >= -6, corrected by that indicator's error rates in the eligible training pool. The estimated arm has no finite-sample guarantee.
+- **2d. Count-based weights (T2).** Report coverage and the number of events that change, beside E11-LS.
+
+**Item 3, are the classes alike in the pool and the test set?** Within each class:
+
+- a LightGBM classifier (default settings, 5-fold) told to separate eligible pool events from test events on the GBM input features, with its AUC and a 200-permutation p-value;
+- KS tests of each learner's signed residual, on calibration plus self-test events against test events;
+- counts by mission.
+
+All are descriptive. A large p-value will be reported as "no difference detected", never as evidence that the classes match.
+
+**Item 5, class-by-class calibration.** For a candidate value in class k, the threshold comes from the eligible calibration events of class k alone, unweighted, with the usual (n + 1) correction. The reported interval is the hull of the kept set. With 15 high-risk events the 95% high-risk threshold is infinite, so that part of the set is the whole class. Reported in every cell:
+
+- coverage over all events, over the 150 high-risk events and over the 2,017 low-risk events, with 95% Clopper-Pearson intervals;
+- median width over all events and by class, raw and cut to the possible range [-30, 0];
+- for upper bounds, the share of high-risk and of low-risk events whose bound reaches -6, which is the price in alerts;
+- the matched-budget alert set at K = 150 against the point prediction.
+
+#### D. Rules for reporting
+
+- **R1.** E11-LS stays the main reported correction whatever these results show. Class-by-class calibration is a second, exploratory method shown beside it. Neither is chosen by comparing their test results.
+- **R2.** Every cell is published, including any that makes the paper look worse.
+- **R3.** No other method, level, grid or variant is added after the run. A failure is reported as a failure.
+- **R4.** High-risk coverage and its cost (width, and alerts on low-risk events) are always reported together.
+- **R5.** No statement that any method is ready for operational use.
+- **R6.** Item 5 reopens group-conditional calibration for this one analysis only. The Gate 1 decision (E13 skipped) and the E11-LS choice to leave it out otherwise stand. Gates 2 and 3 are not re-decided.
+
+#### E. Item 4: wording, whatever the results
+
+- The abstract, highlights and conclusion call the correction exploratory and say "consistent with nominal" at first use of "restored".
+- The interval method is stated: Clopper-Pearson limits are computed per seed on 2,167 events and then averaged. Per-seed counts go in a table.
+- The class shares are described as known from the published design. The paper says a real operator would have to estimate them.
+- The uneven spread of high-risk events over missions is disclosed, with section 4.5 cited for the random split.
+- The contribution is stated as an adaptation of known label-shift conformal prediction to a regression target and a documented selection, not as a new weighting theory.
+
+#### F. Not addressed
+
+Independent confirmation, newer data, stronger forecasting models, and covariance errors beyond one scale factor. These stay as stated limitations.
+
+#### G. Order of work
+
+1. Proofs, code and tests on simulated data, on this branch. No change to existing functions' results or to `config/default.yaml`.
+2. Reproduce the E11-LS coverage table from the saved fits. Any mismatch stops the run.
+3. Run items 2, 3 and 5 once. Output to `E:/EDI-1/runs/e11r2/`. Facts-only entry here.
+4. **Stop** for Sidh's review.
+5. Then revise the paper, and make a new release for the DOI.
+
+### 2026-12-26 — E11-LS2 amendment approved (Sidh)
+
+Sidh approved the E11-LS2 plan as written ("do it", 2026-12-26 12:53 IST), including item 5 (class-by-class calibration, which reopens group-conditional calibration for this analysis only), and authorised pushing this branch before any run. None of the official-test analyses in it had been run at this point.
+
+### 2026-12-26 — RESULTS: E11-LS2, checks of the label-shift correction and class-by-class calibration (facts only; awaiting Sidh's review)
+
+**Status:** exploratory and post hoc, as the amendment says. Rules pushed at `284c95e` before any run; code at `c9b2ef3`; proofs written before the run (`appendix_proofs.tex`, sha256 `20dc00d1...ef163`). Outputs, logs and hashes: `E:/EDI-1/runs/e11r2/`. Persistence's upper bound is left out of every count of cells below, so there are 27 cells.
+
+**Gate (§G.2).** All 180 recorded covered counts (naive and E11-LS) were reproduced exactly.
+
+**Item 1.** T1 to T4 and the corollaries are proved in the draft appendix. T2 and T3 also hold in full enumeration of small cases, and T1 to T3 in a simulated check of 3,000 splits.
+
+**2a, leave one out.** Dropping any one of the 15 high-risk events moves overall coverage by at most 1.0 point, and high-risk coverage by at most 5.8 points.
+
+**2b, 1,000 redraws of the calibration set.** The redrawn sets hold 4 to 19 high-risk events (most often 13). The draw used in the paper holds 15.
+
+| level | mean coverage minus nominal, range over cells (points) |
+|---|---|
+| 80% | -1.34 to +0.49 |
+| 90% | -1.44 to +0.02 |
+| 95% | -1.94 to -0.29 |
+
+Mean coverage is below nominal in 25 of 27 cells. At 90% the mean is 0.886 to 0.900, and 39% to 99% of the redraws fall below nominal, depending on the cell. For example GBM two-sided is 0.893 [0.872, 0.911] and CQR two-sided 0.886 [0.870, 0.898], against 0.903 and 0.892 in the paper. The test set is held fixed here, so this does not contradict the theorem. It does show that the paper's calibration draw is on the favourable side for most cells.
+
+**2c, class share.** With the high-risk share set to half its value, 18 of 27 cells are wholly below nominal; at three quarters, 6; at 1.25, 1.5 and 2 times, 1, 2 and 3. The estimate that uses no test label gives 0.0741 (true 0.0692) and no cell wholly below nominal, with coverage 0.891 to 0.909 at 90%.
+
+**2d, count-based weights.** Between 1 and 57 of 2,167 events change (mean over seeds), mostly towards more coverage. One cell stays wholly below nominal (persistence two-sided 80%, 0.778). CQR upper 95%, the one failing cell of E11-LS, becomes 0.959.
+
+**Item 3, within-class comparisons.**
+
+- High-risk class: classifier AUC 0.548, permutation p = 0.19 (66 against 150 events). No difference detected.
+- Low-risk class: AUC 0.515, p = 0.035 (8,227 against 2,017). **A small difference is detected**, so exact exchangeability within the low-risk class is doubtful. This is one of two such tests and is not corrected for that.
+- Residual KS tests: smallest p is 0.19 (high) and 0.30 (low) over four learners and three seeds. No difference detected.
+- Mission counts are in `e11ls2_mission_counts.csv`.
+
+**Item 5, class-by-class calibration at 90%.** Coverage with its cost:
+
+| method | high-risk coverage, E11-LS | high-risk coverage, class by class | low-risk events whose bound reaches -6, E11-LS | same, class by class |
+|---|---|---|---|---|
+| GBM upper | 0.229 | 0.944 | 6.4% | 33.2% |
+| GRU upper | 0.398 | 0.956 | 7.9% | 62.6% |
+| MC dropout upper | 0.376 | 0.918 | 9.1% | 32.2% |
+| CQR upper | 0.216 | 0.949 | 1.7% | 25.1% |
+| GBM two-sided | 0.498 | 0.944 | | |
+| GRU two-sided | 0.582 | 0.956 | | |
+| MC dropout two-sided | 0.520 | 0.918 | | |
+| CQR two-sided | 0.342 | 0.960 | | |
+
+- No cell is wholly below nominal over all events. For the high-risk events 2 of 27 are (GBM at 80%, 0.707 [0.627, 0.778], two-sided and upper), against 24 of 27 under E11-LS.
+- Cut to the possible range, the median two-sided width on high-risk events is 25 to 30 log-units out of 30 at 90%. The high-risk intervals carry little information.
+- At 95% the high-risk threshold is infinite, as expected with 15 events, so every upper bound reaches -6.
+- At K = 150 and 80% or 90%, the split-conformal bounds raise exactly the same alerts as the point prediction, as Proposition 1 says. High-risk coverage improves and the alert ranking does not.
+
+**Independent check.** Separate code matched all 216 split-conformal cells it compared (E11-LS, count-based, class by class; counts and thresholds). 200 redraws in two cells also matched. The CQR cells of the new arms were not checked separately.
+
+**Not decided here.** What the paper claims, and any gate. The work stops for Sidh's review (§G.4).
+
+### 2026-12-26 — E11-LS2 results approved (Sidh); manuscript revision authorised
+
+Sidh accepted the E11-LS2 results and the proposed weaker claim ("go with these result", 2026-12-26 14:01 IST). The manuscript is revised to v6: the label-shift correction is reported as bringing coverage close to nominal, usually slightly below, and not as restoring it. Label-shift weighting stays the main correction (R1). Class-by-class calibration is reported as a second, exploratory method together with its cost. Gates 2 and 3 are not re-decided.
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*

@@ -377,6 +377,21 @@ def label_shift(
     typer.echo(f"[label-shift] {scheme}/{part}: {len(facts['tables'])} tables in {facts['seconds']} s")
 
 
+@app.command("label-shift-checks")
+def label_shift_checks(
+    out_dir: Path = typer.Option(..., "--out-dir", help="Run folder, outside the repository."),
+    part: str = typer.Option(..., "--part", help="cells | redraw | classifier_high | classifier_low"),
+    fits: Path = typer.Option(..., "--fits", help="Folder of fits saved by kc label-shift."),
+    reference: Path = typer.Option(..., "--reference", help="Folder of the e11ls_* tables to reproduce."),
+    config: Path | None = typer.Option(None, "--config", help="Path to a config YAML."),
+) -> None:
+    """E11-LS2 (DECISIONS.md, 2026-12-26): exploratory checks of the label-shift correction."""
+    from .models import label_shift_checks as lsc
+
+    facts = lsc.run_part(load_config(config), part=part, out_dir=out_dir, fits=fits, reference=reference)
+    typer.echo(f"[label-shift-checks] {part}: {len(facts['tables'])} tables in {facts['seconds']} s")
+
+
 @app.command("manuscript-label-shift")
 def manuscript_label_shift(
     tables: Path = typer.Option(..., "--tables", help="Folder holding the e11ls_* tables."),
