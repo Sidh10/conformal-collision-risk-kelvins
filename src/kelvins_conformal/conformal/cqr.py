@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .split import Interval, conformal_quantile
+from .split import Interval, StructuredTestWeight, conformal_quantile
 
 
 def cqr_scores(
@@ -60,7 +60,7 @@ def cqr_interval(
     alpha: float,
     *,
     weights: np.ndarray | None = None,
-    test_weight: float | None = None,
+    test_weight: float | StructuredTestWeight | None = None,
 ) -> Interval:
     """Assemble the CQR interval [q_lo - Q, q_hi + Q] on the test points.
 
@@ -76,6 +76,8 @@ def cqr_interval(
         raise ValueError("q_lo_test and q_hi_test must share a shape")
     if np.any(q_hi < q_lo):
         raise ValueError("q_hi_test < q_lo_test: quantile crossing in the test predictions")
+    if isinstance(test_weight, StructuredTestWeight):
+        return test_weight.band(q_lo, q_hi, scores_cal, alpha, weights)
     q = conformal_quantile(scores_cal, alpha, weights=weights, test_weight=test_weight)
     if np.isinf(q):
         return Interval(lo=np.full_like(q_lo, -np.inf), hi=np.full_like(q_hi, np.inf))
@@ -125,7 +127,7 @@ def cqr_upper_bound(
     alpha: float,
     *,
     weights: np.ndarray | None = None,
-    test_weight: float | None = None,
+    test_weight: float | StructuredTestWeight | None = None,
 ) -> Interval:
     """One-sided CQR upper bound ``(-inf, q_hi(x) + Q]`` on the test points.
 
@@ -135,6 +137,8 @@ def cqr_upper_bound(
     level), in which case the honest bound is unbounded.
     """
     q_hi = np.asarray(q_hi_test, dtype=float)
+    if isinstance(test_weight, StructuredTestWeight):
+        return test_weight.upper(q_hi, scores_cal, alpha, weights)
     q = conformal_quantile(scores_cal, alpha, weights=weights, test_weight=test_weight)
     hi = np.full_like(q_hi, np.inf) if np.isinf(q) else q_hi + q
     return Interval(lo=np.full_like(q_hi, -np.inf), hi=hi)
