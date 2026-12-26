@@ -8583,6 +8583,59 @@ Independent confirmation, newer data, stronger forecasting models, and covarianc
 
 Sidh approved the E11-LS2 plan as written ("do it", 2026-12-26 12:53 IST), including item 5 (class-by-class calibration, which reopens group-conditional calibration for this analysis only), and authorised pushing this branch before any run. None of the official-test analyses in it had been run at this point.
 
+### 2026-12-26 — RESULTS: E11-LS2, checks of the label-shift correction and class-by-class calibration (facts only; awaiting Sidh's review)
+
+**Status:** exploratory and post hoc, as the amendment says. Rules pushed at `284c95e` before any run; code at `c9b2ef3`; proofs written before the run (`appendix_proofs.tex`, sha256 `20dc00d1...ef163`). Outputs, logs and hashes: `E:/EDI-1/runs/e11r2/`. Persistence's upper bound is left out of every count of cells below, so there are 27 cells.
+
+**Gate (§G.2).** All 180 recorded covered counts (naive and E11-LS) were reproduced exactly.
+
+**Item 1.** T1 to T4 and the corollaries are proved in the draft appendix. T2 and T3 also hold in full enumeration of small cases, and T1 to T3 in a simulated check of 3,000 splits.
+
+**2a, leave one out.** Dropping any one of the 15 high-risk events moves overall coverage by at most 1.0 point, and high-risk coverage by at most 5.8 points.
+
+**2b, 1,000 redraws of the calibration set.** The redrawn sets hold 4 to 19 high-risk events (most often 13). The draw used in the paper holds 15.
+
+| level | mean coverage minus nominal, range over cells (points) |
+|---|---|
+| 80% | -1.34 to +0.49 |
+| 90% | -1.44 to +0.02 |
+| 95% | -1.94 to -0.29 |
+
+Mean coverage is below nominal in 25 of 27 cells. At 90% the mean is 0.886 to 0.900, and 39% to 99% of the redraws fall below nominal, depending on the cell. For example GBM two-sided is 0.893 [0.872, 0.911] and CQR two-sided 0.886 [0.870, 0.898], against 0.903 and 0.892 in the paper. The test set is held fixed here, so this does not contradict the theorem. It does show that the paper's calibration draw is on the favourable side for most cells.
+
+**2c, class share.** With the high-risk share set to half its value, 18 of 27 cells are wholly below nominal; at three quarters, 6; at 1.25, 1.5 and 2 times, 1, 2 and 3. The estimate that uses no test label gives 0.0741 (true 0.0692) and no cell wholly below nominal, with coverage 0.891 to 0.909 at 90%.
+
+**2d, count-based weights.** Between 1 and 57 of 2,167 events change (mean over seeds), mostly towards more coverage. One cell stays wholly below nominal (persistence two-sided 80%, 0.778). CQR upper 95%, the one failing cell of E11-LS, becomes 0.959.
+
+**Item 3, within-class comparisons.**
+
+- High-risk class: classifier AUC 0.548, permutation p = 0.19 (66 against 150 events). No difference detected.
+- Low-risk class: AUC 0.515, p = 0.035 (8,227 against 2,017). **A small difference is detected**, so exact exchangeability within the low-risk class is doubtful. This is one of two such tests and is not corrected for that.
+- Residual KS tests: smallest p is 0.19 (high) and 0.30 (low) over four learners and three seeds. No difference detected.
+- Mission counts are in `e11ls2_mission_counts.csv`.
+
+**Item 5, class-by-class calibration at 90%.** Coverage with its cost:
+
+| method | high-risk coverage, E11-LS | high-risk coverage, class by class | low-risk events whose bound reaches -6, E11-LS | same, class by class |
+|---|---|---|---|---|
+| GBM upper | 0.229 | 0.944 | 6.4% | 33.2% |
+| GRU upper | 0.398 | 0.956 | 7.9% | 62.6% |
+| MC dropout upper | 0.376 | 0.918 | 9.1% | 32.2% |
+| CQR upper | 0.216 | 0.949 | 1.7% | 25.1% |
+| GBM two-sided | 0.498 | 0.944 | | |
+| GRU two-sided | 0.582 | 0.956 | | |
+| MC dropout two-sided | 0.520 | 0.918 | | |
+| CQR two-sided | 0.342 | 0.960 | | |
+
+- No cell is wholly below nominal over all events. For the high-risk events 2 of 27 are (GBM at 80%, 0.707 [0.627, 0.778], two-sided and upper), against 24 of 27 under E11-LS.
+- Cut to the possible range, the median two-sided width on high-risk events is 25 to 30 log-units out of 30 at 90%. The high-risk intervals carry little information.
+- At 95% the high-risk threshold is infinite, as expected with 15 events, so every upper bound reaches -6.
+- At K = 150 and 80% or 90%, the split-conformal bounds raise exactly the same alerts as the point prediction, as Proposition 1 says. High-risk coverage improves and the alert ranking does not.
+
+**Independent check.** Separate code matched all 216 split-conformal cells it compared (E11-LS, count-based, class by class; counts and thresholds). 200 redraws in two cells also matched. The CQR cells of the new arms were not checked separately.
+
+**Not decided here.** What the paper claims, and any gate. The work stops for Sidh's review (§G.4).
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
