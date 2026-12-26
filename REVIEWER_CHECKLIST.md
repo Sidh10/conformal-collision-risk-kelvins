@@ -9,6 +9,10 @@
 
 ---
 
+**Update (2026-12-26, E11-LS).** An outside critique showed that the original weights assume covariate shift while the organisers selected on the label. The reported correction is now label-shift weighting (E11-LS entries in `DECISIONS.md`). Items below that rest on the original weights, mainly M1, M3, M8, EV3 and the ranked list at the end, describe the superseded analysis; where they differ, the E11-LS entries govern. In particular "restores two-sided only" and "lowers CQR coverage" were effects of the original weights. New open points to defend: the change is **post hoc**, the guarantee needs exchangeability **within each risk class**, and only **15** high-risk calibration events carry weight.
+
+---
+
 ## 1. Novelty
 
 ### N1. "Conformal prediction is a known method. Where is the methodological novelty?" — *R-B*

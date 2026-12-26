@@ -377,6 +377,19 @@ def label_shift(
     typer.echo(f"[label-shift] {scheme}/{part}: {len(facts['tables'])} tables in {facts['seconds']} s")
 
 
+@app.command("manuscript-label-shift")
+def manuscript_label_shift(
+    tables: Path = typer.Option(..., "--tables", help="Folder holding the e11ls_* tables."),
+    out_dir: Path = typer.Option(..., "--out-dir", help="Folder for the five figures and their manifest."),
+    config: Path | None = typer.Option(None, "--config", help="Path to a config YAML."),
+) -> None:
+    """E11-LS: redraw the five paper figures that depend on the selection correction."""
+    from .manuscript_label_shift import build
+
+    m = build(load_config(config), tables, out_dir)
+    typer.echo(f"[manuscript-label-shift] {len(m['source_sha256'])} figures in {out_dir}")
+
+
 @app.command()
 def manuscript(
     config: Path | None = typer.Option(None, "--config", help="Path to a config YAML."),
