@@ -57,6 +57,8 @@ def test_real_train_test_events_are_disjoint():
     from kelvins_conformal.config import load_config
 
     cfg = load_config()
+    if not cfg.path("events_parquet").exists():
+        pytest.skip("processed dataset not present (run `kc audit`; full-data artifacts are not in CI)")
     events = data.load_events(cfg)
     train_ids = set(events.loc[events["split"] == "train", "event_uid"])
     test_ids = set(events.loc[events["split"] == "test", "event_uid"])
