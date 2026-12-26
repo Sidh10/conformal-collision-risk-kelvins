@@ -8636,6 +8636,10 @@ Mean coverage is below nominal in 25 of 27 cells. At 90% the mean is 0.886 to 0.
 
 **Not decided here.** What the paper claims, and any gate. The work stops for Sidh's review (§G.4).
 
+### 2026-12-26 — E11-LS2 results approved (Sidh); manuscript revision authorised
+
+Sidh accepted the E11-LS2 results and the proposed weaker claim ("go with these result", 2026-12-26 14:01 IST). The manuscript is revised to v6: the label-shift correction is reported as bringing coverage close to nominal, usually slightly below, and not as restoring it. Label-shift weighting stays the main correction (R1). Class-by-class calibration is reported as a second, exploratory method together with its cost. Gates 2 and 3 are not re-decided.
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
