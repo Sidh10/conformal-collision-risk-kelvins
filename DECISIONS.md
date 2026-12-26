@@ -8481,6 +8481,24 @@ One-sided 90% upper bounds on the same events cover 0.229 (GBM), 0.398 (GRU), 0.
 **Recorded by:** Claude Code (2026-12-26).
 
 
+### 2026-12-26 — GATE 2 RE-DECIDED under E11-LS (Sidh): the label-shift weights are the reported correction, two-sided and one-sided; manuscript revision authorised
+
+**Question put to Sidh:** "Do you approve these results as the new Gate 2 decision, covering both two-sided and one-sided intervals, and want me to revise the paper to match?"
+**Answer:** "do it" (project thread, 2026-12-26, 11:54 IST).
+
+**Decision:**
+1. The E11-LS results above are accepted. The reported selection correction is the label-shift weighting, and its coverage claim covers **two-sided and one-sided** intervals. This replaces the scope of the 2026-09-16 Gate 2 decision, whose text is not edited.
+2. The manuscript is revised to match (§G item 6 of the amendment).
+
+**Limits that stay binding (§D, R1 to R4):** post hoc, not confirmatory; the word "exact" is not used for a result on this benchmark; "restored" means "not shown to be below nominal"; the CQR upper bound at 95% is reported as not restored; the original weights are reported beside the new ones; persistence's one-sided bound stays outside the claim (65.9% of its signed residuals are zero).
+
+**Gate 3:** the question put to Sidh did not ask about it, so it is not re-decided here. The manuscript reports the changed E14 numbers as they are.
+
+**Not authorised by this:** any push, pull request, merge, release or submission.
+
+**Decided by:** Sidh. **Recorded by:** Claude Code (2026-12-26).
+
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
