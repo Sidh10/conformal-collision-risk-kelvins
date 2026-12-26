@@ -8579,6 +8579,10 @@ Independent confirmation, newer data, stronger forecasting models, and covarianc
 4. **Stop** for Sidh's review.
 5. Then revise the paper, and make a new release for the DOI.
 
+### 2026-12-26 — E11-LS2 amendment approved (Sidh)
+
+Sidh approved the E11-LS2 plan as written ("do it", 2026-12-26 12:53 IST), including item 5 (class-by-class calibration, which reopens group-conditional calibration for this analysis only), and authorised pushing this branch before any run. None of the official-test analyses in it had been run at this point.
+
 ## Gate Outcomes
 
 *(Populated at each gate: date, gate number, decision — GO / PIVOT / NO-GO, summary evidence, decided by.)*
